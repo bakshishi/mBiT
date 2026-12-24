@@ -54,7 +54,7 @@ const meshGuides: GuideCardItem[] = [
     title: 'Reticulum Network (RNode)',
     badge: 'Zaawansowane · E2E',
     desc: 'Suwerenny stos sieciowy dla entuzjastów i prywatnych łączy punkt-punkt.',
-    meta: `Pasmo ${MESH_PRESETS.subband} · airtime_limit_long ≤ 10%`,
+    meta: `${MESH_PRESETS.subband} · airtime ≤ 10%`,
   },
 ]
 
