@@ -460,7 +460,7 @@ function FeatureCard({
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           fallbackKeyword={kw}
         />
-        <span className="absolute top-2 right-2 rounded bg-slate-950/80 backdrop-blur text-signal-amber text-[10px] font-mono px-2 py-0.5 border border-signal-amber/30">
+        <span className="absolute top-2 right-2 rounded bg-slate-950/85 backdrop-blur text-amber-300 text-[10px] font-mono font-semibold px-2 py-0.5 border border-amber-400/40 shadow-sm">
           {badge}
         </span>
       </div>
