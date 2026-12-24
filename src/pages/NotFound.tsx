@@ -22,7 +22,7 @@ export default function NotFoundPage() {
       </p>
       <NavLink
         to="/"
-        className="mt-6 inline-flex items-center gap-2 rounded bg-signal-amber text-slate-950 font-semibold px-5 py-2.5 text-sm hover:bg-signal-amber-rich transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber shadow-sm"
+        className="mt-6 inline-flex items-center gap-2 rounded bg-signal-amber text-white dark:text-slate-950 font-semibold px-5 py-2.5 text-sm hover:bg-signal-amber-rich transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber shadow-sm"
       >
         Powrót do bazy głównej (Home)
       </NavLink>

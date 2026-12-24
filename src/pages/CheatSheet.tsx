@@ -120,7 +120,7 @@ export default function CheatSheetPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex min-h-11 items-center gap-2 rounded-md bg-signal-amber px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-signal-amber-rich focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md bg-signal-amber px-4 py-2 text-sm font-semibold text-white dark:text-slate-950 transition-colors hover:bg-signal-amber-rich focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber"
             aria-label="Drukuj ściągawkę A4 lub zapisz jako PDF"
           >
             <Printer size={16} aria-hidden="true" />

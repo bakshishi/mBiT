@@ -263,7 +263,7 @@ export default function RegionPage() {
       <div className="flex flex-wrap gap-3">
         <NavLink
           to="/poradniki"
-          className="inline-flex items-center gap-1.5 rounded-md bg-signal-amber px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-signal-amber-rich transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-md bg-signal-amber px-4 py-2 text-sm font-semibold text-white dark:text-slate-950 hover:bg-signal-amber-rich transition-colors"
         >
           <span>Systemy i poradniki</span>
           <ArrowRight size={14} aria-hidden="true" />

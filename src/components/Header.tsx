@@ -60,7 +60,7 @@ export default function Header() {
                 className={({ isActive }) =>
                   `${linkBase} ${
                     isActive
-                      ? 'bg-signal-amber text-slate-950 font-semibold shadow-sm'
+                      ? 'bg-signal-amber text-white dark:text-slate-950 font-semibold shadow-sm'
                       : 'text-field-muted hover:text-field-text hover:bg-field-recessed'
                   }`
                 }
@@ -103,7 +103,7 @@ export default function Header() {
               className={({ isActive }) =>
                 `block ${linkBase} ${
                   isActive
-                    ? 'bg-signal-amber text-slate-950 font-semibold shadow-sm'
+                    ? 'bg-signal-amber text-white dark:text-slate-950 font-semibold shadow-sm'
                     : 'text-field-muted hover:text-field-text hover:bg-field-recessed'
                 }`
               }

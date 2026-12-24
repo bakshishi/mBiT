@@ -17,6 +17,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import SmartImage from '../components/SmartImage'
+import HeroEmblem from '../components/HeroEmblem'
 import { CB_KEY_CHANNELS, MESH_PRESETS, PMR_CHANNELS } from '../data/bit-config'
 
 export default function HomePage() {
@@ -45,7 +46,7 @@ export default function HomePage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <NavLink
                 to="/plan"
-                className="inline-flex items-center gap-2 rounded-md bg-signal-amber px-5 py-2.5 text-slate-950 font-semibold text-sm shadow hover:bg-signal-amber-rich transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber"
+                className="inline-flex items-center gap-2 rounded-md bg-signal-amber px-5 py-2.5 text-white dark:text-slate-950 font-semibold text-sm shadow hover:bg-signal-amber-rich transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber"
               >
                 <ShieldAlert size={16} aria-hidden="true" />
                 <span>Plan Łączności Awaryjnej</span>
@@ -80,12 +81,7 @@ export default function HomePage() {
 
           <div className="md:col-span-5 relative">
             <div className="rounded-xl overflow-hidden border border-field-border bg-field-card shadow-sm p-1.5">
-              <SmartImage
-                src="images/hero-mesh.webp"
-                alt="Wizualizacja łączności radiowej nad Bydgoszczą i Toruniem"
-                className="w-full h-64 md:h-80 rounded-lg object-cover"
-                fallbackKeyword="radio mesh city network"
-              />
+              <HeroEmblem />
               <div className="p-3 text-xs font-mono flex items-center justify-between text-field-muted bg-field-card">
                 <span>Topografia: Dolina Dolnej Wisły</span>
                 <span className="text-mesh-green font-semibold">BiT · Solec Kuj. · Zławieś W.</span>
