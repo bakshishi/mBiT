@@ -1,9 +1,38 @@
 /**
  * File: pmr/Channels.tsx
  * Purpose: Channels, frequencies, tones (CTCSS/DCS), and recommended use-cases for PMR446.
+ *          Table rows are driven by the shared PMR_CHANNELS source in src/data/bit-config.ts.
  */
 
 import React from 'react'
+import { PMR_CHANNELS, TEST_SCHEDULE, type PmrChannelDef } from '../../data/bit-config'
+
+/** Row styling mapped to channel tone */
+const rowClassByTone: Record<NonNullable<PmrChannelDef['tone']>, string> = {
+  sos: 'bg-emergency-red/10',
+  test: 'bg-signal-amber/10',
+  backup: 'bg-signal-amber/10',
+  mount: 'bg-mesh-green/10',
+  call: 'bg-rf-cyan/10',
+}
+
+/** Text accent mapped to channel tone */
+const textClassByTone: Record<NonNullable<PmrChannelDef['tone']>, string> = {
+  sos: 'text-emergency-red',
+  test: 'text-signal-amber',
+  backup: 'text-signal-amber',
+  mount: 'text-mesh-green',
+  call: 'text-rf-cyan',
+}
+
+/** Badge label for highlighted channels */
+const badgeByTone: Record<NonNullable<PmrChannelDef['tone']>, string> = {
+  sos: 'SOS / RATUNKOWY',
+  test: 'TESTY KRYZYSOWE',
+  backup: 'ZAPASOWY TESTOWY',
+  mount: 'GÓRY / TURYSTYKA',
+  call: 'WYWOŁAWCZY EU',
+}
 
 /**
  * PMRChannels
@@ -12,25 +41,29 @@ import React from 'react'
 export default function PMRChannels() {
   return (
     <section id="kanaly" aria-labelledby="pmr-channels-title" className="mb-10">
-      <h2 id="pmr-channels-title" className="text-lg font-semibold text-slate-900">Kanały i tony</h2>
+      <h2 id="pmr-channels-title" className="text-lg font-display font-bold text-field-text">
+        Kanały i tony
+      </h2>
 
-      <div className="mt-3 text-sm text-slate-700">
+      <div className="mt-3 text-sm text-field-muted">
         <p>
           Zakres PMR446: 446.0–446.2 MHz. Kanały 1–8: 446.00625–446.09375 MHz; kanały 9–16: 446.10625–446.19375 MHz
           (odstęp 12.5 kHz).
         </p>
 
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <Card title="Alarm/SOS (społ. konwencja)">
-            <li>Kanał 1 — 446.00625 MHz (często z CTCSS 67.0 Hz). Używaj tylko w zagrożeniu życia.</li>
+          <Card title="Alarm/SOS [zwyczaj środowiskowy]">
+            <li>
+              Kanał 1 — <span className="font-mono">{PMR_CHANNELS[0].mhz} MHz</span>. <strong className="text-field-text">Bez CTCSS/DCS!</strong> Włączony subton blokuje odbiór wołań bez tonu. Nie zastępuje 112.
+            </li>
           </Card>
 
-          <Card title="Kryzys i testy">
-            <li>Kanał 2 — testy łączności awaryjnej (13. dzień mies. i ostatnia sobota, 20:00).</li>
+          <Card title="Kryzys i testy [zwyczaj]">
+            <li>Kanał 2 — testy łączności awaryjnej ({TEST_SCHEDULE.dates.join(' / ')}).</li>
             <li>Kanał 12 — zapasowy kanał testowy.</li>
           </Card>
 
-          <Card title="Góry i turystyka">
+          <Card title="Góry i turystyka [zwyczaj]">
             <li>Kanał 3 — wywoławczy w górach; popularny subton 14 (107.2 Hz) dla ratunkowych scenariuszy.</li>
           </Card>
 
@@ -39,7 +72,7 @@ export default function PMRChannels() {
           </Card>
         </div>
 
-        {/* Tabela wszystkich 16 kanałów PMR446 */}
+        {/* Tabela wszystkich 16 kanałów PMR446 generowana z bit-config.ts */}
         <div className="mt-6 overflow-x-auto rounded-lg border border-field-border bg-field-card shadow-sm">
           <table className="w-full text-left text-sm border-collapse">
             <thead className="bg-field-recessed text-field-text border-b border-field-border font-mono text-xs">
@@ -51,109 +84,39 @@ export default function PMRChannels() {
               </tr>
             </thead>
             <tbody className="divide-y divide-field-border/60 text-field-text">
-              <tr className="bg-emergency-red/10">
-                <td className="py-2 px-3 font-bold text-emergency-red font-mono">1</td>
-                <td className="py-2 px-3 font-mono font-bold text-emergency-red">446.00625 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3"><span className="inline-block rounded bg-emergency-red/20 border border-emergency-red/30 px-1.5 py-0.5 text-xs font-semibold text-emergency-red mr-2 font-mono">SOS / RATUNKOWY</span> Zagrożenie życia (subton 67.0 Hz)</td>
-              </tr>
-              <tr className="bg-signal-amber/10">
-                <td className="py-2 px-3 font-bold text-signal-amber font-mono">2</td>
-                <td className="py-2 px-3 font-mono font-bold text-signal-amber">446.01875 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3"><span className="inline-block rounded bg-signal-amber/20 border border-signal-amber/30 px-1.5 py-0.5 text-xs font-semibold text-signal-amber mr-2 font-mono">TESTY KRYZYSOWE</span> 13. dzień &amp; ostatnia sobota mies., 20:00</td>
-              </tr>
-              <tr className="bg-mesh-green/10">
-                <td className="py-2 px-3 font-bold text-mesh-green font-mono">3</td>
-                <td className="py-2 px-3 font-mono font-bold text-mesh-green">446.03125 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3"><span className="inline-block rounded bg-mesh-green/20 border border-mesh-green/30 px-1.5 py-0.5 text-xs font-semibold text-mesh-green mr-2 font-mono">GÓRY / TURYSTYKA</span> Wywoławczy górski (CTCSS 14 / 107.2 Hz)</td>
-              </tr>
-              <tr>
-                <td className="py-2 px-3 font-medium text-field-text font-mono">4</td>
-                <td className="py-2 px-3 font-mono font-medium text-field-text">446.04375 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3 text-field-muted">Ogólny, praca na budowach, łączność robocza</td>
-              </tr>
-              <tr>
-                <td className="py-2 px-3 font-medium text-field-text font-mono">5</td>
-                <td className="py-2 px-3 font-mono font-medium text-field-text">446.05625 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3 text-field-muted">Ogólny, wycieczki, łączność lokalna</td>
-              </tr>
-              <tr>
-                <td className="py-2 px-3 font-medium text-field-text font-mono">6</td>
-                <td className="py-2 px-3 font-mono font-medium text-field-text">446.06875 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3 text-field-muted">Ogólny, łączność hobbystyczna</td>
-              </tr>
-              <tr>
-                <td className="py-2 px-3 font-medium text-field-text font-mono">7</td>
-                <td className="py-2 px-3 font-mono font-medium text-field-text">446.08125 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3 text-field-muted">Koordynacja sąsiedzka i lokalne grupy kryzysowe</td>
-              </tr>
-              <tr className="bg-rf-cyan/10">
-                <td className="py-2 px-3 font-bold text-rf-cyan font-mono">8</td>
-                <td className="py-2 px-3 font-mono font-bold text-rf-cyan">446.09375 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3"><span className="inline-block rounded bg-rf-cyan/20 border border-rf-cyan/30 px-1.5 py-0.5 text-xs font-semibold text-rf-cyan mr-2 font-mono">WYWOŁAWCZY EU</span> Nieformalny ogólny kanał wywoławczy w Europie</td>
-              </tr>
-              <tr className="bg-field-recessed/40">
-                <td className="py-2 px-3 font-medium text-field-text font-mono">9</td>
-                <td className="py-2 px-3 font-mono font-medium text-field-text">446.10625 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3 text-field-muted">Rozszerzone pasmo PMR (często dPMR/DMR Tier I lub analog)</td>
-              </tr>
-              <tr className="bg-field-recessed/40">
-                <td className="py-2 px-3 font-medium text-field-text font-mono">10</td>
-                <td className="py-2 px-3 font-mono font-medium text-field-text">446.11875 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3 text-field-muted">Rozszerzone pasmo PMR</td>
-              </tr>
-              <tr className="bg-field-recessed/40">
-                <td className="py-2 px-3 font-medium text-field-text font-mono">11</td>
-                <td className="py-2 px-3 font-mono font-medium text-field-text">446.13125 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3 text-field-muted">Rozszerzone pasmo PMR, łączność rodzinna</td>
-              </tr>
-              <tr className="bg-signal-amber/10">
-                <td className="py-2 px-3 font-bold text-signal-amber font-mono">12</td>
-                <td className="py-2 px-3 font-mono font-bold text-signal-amber">446.14375 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3"><span className="inline-block rounded bg-signal-amber/20 border border-signal-amber/30 px-1.5 py-0.5 text-xs font-semibold text-signal-amber mr-2 font-mono">ZAPASOWY TESTOWY</span> Alternatywa dla kanału 2 w razie zakłóceń</td>
-              </tr>
-              <tr className="bg-field-recessed/40">
-                <td className="py-2 px-3 font-medium text-field-text font-mono">13</td>
-                <td className="py-2 px-3 font-mono font-medium text-field-text">446.15625 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3 text-field-muted">Rozszerzone pasmo PMR</td>
-              </tr>
-              <tr className="bg-field-recessed/40">
-                <td className="py-2 px-3 font-medium text-field-text font-mono">14</td>
-                <td className="py-2 px-3 font-mono font-medium text-field-text">446.16875 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3 text-field-muted">Rozszerzone pasmo PMR</td>
-              </tr>
-              <tr className="bg-field-recessed/40">
-                <td className="py-2 px-3 font-medium text-field-text font-mono">15</td>
-                <td className="py-2 px-3 font-mono font-medium text-field-text">446.18125 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3 text-field-muted">Rozszerzone pasmo PMR</td>
-              </tr>
-              <tr className="bg-field-recessed/40">
-                <td className="py-2 px-3 font-medium text-field-text font-mono">16</td>
-                <td className="py-2 px-3 font-mono font-medium text-field-text">446.19375 MHz</td>
-                <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
-                <td className="py-2 px-3 text-field-muted">Rozszerzone pasmo PMR, koordynacja lokalna</td>
-              </tr>
+              {PMR_CHANNELS.map((ch) => {
+                const rowCls = ch.tone
+                  ? rowClassByTone[ch.tone]
+                  : ch.n >= 9
+                    ? 'bg-field-recessed/40'
+                    : ''
+                const numCls = ch.tone ? `font-bold ${textClassByTone[ch.tone]}` : 'font-medium text-field-text'
+                const badgeCls = ch.tone ? textClassByTone[ch.tone] : ''
+                return (
+                  <tr key={ch.n} className={rowCls}>
+                    <td className={`py-2 px-3 font-mono ${numCls}`}>{ch.n}</td>
+                    <td className={`py-2 px-3 font-mono ${numCls}`}>{ch.mhz} MHz</td>
+                    <td className="py-2 px-3 text-xs font-mono text-field-faint">12.5 kHz</td>
+                    <td className="py-2 px-3 text-field-muted">
+                      {ch.tone ? (
+                        <span
+                          className={`inline-block rounded border border-current/30 bg-field-card/60 px-1.5 py-0.5 text-xs font-semibold mr-2 font-mono ${badgeCls}`}
+                        >
+                          {badgeByTone[ch.tone]}
+                        </span>
+                      ) : null}
+                      <span>{ch.note ? `${ch.role} — ${ch.note}` : ch.role}</span>
+                    </td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </div>
 
         <ToneBox />
 
-        <p className="mt-3 text-xs text-slate-600">
+        <p className="mt-3 text-xs text-field-faint">
           Uwaga: powyższe przeznaczenia to praktyki społeczności — nie są urzędowo przypisane. Zawsze najpierw
           nasłuchaj kanału, aby nie przeszkadzać trwającym korespondencjom.
         </p>

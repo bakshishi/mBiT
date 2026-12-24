@@ -43,7 +43,7 @@ Dokument roboczy pozwalający płynnie kontynuować wdrożenie zmian z audytu Ge
 - [x] Uproszczono nawigację główną `Header.tsx` z **11 → 6 sekcji** (`Start`, `Poradniki`, `Region BiT`, `Plan i Testy`, `Ściągawka`, `Zasoby`) oraz stopkę z 4 → 2 linków prawnych (stare ścieżki haszowe w `App.tsx` nadal działają).
 - [x] Dodano hub `src/pages/Guides.tsx` (`/poradniki`) oraz szkielet `src/pages/Region.tsx` (`/region` pod Krok 3).
 - [x] Dodano na `Home.tsx` sekcję **„Zaczynam od zera — co wybrać w 2 minuty?”** (tabela porównawcza PMR446 / CB / Meshtastic / MeshCore / Reticulum + checklista przed pierwszym wyjściem w teren).
-- [ ] (Opcjonalnie w Kroku 3) Przepisać statyczną tabelę w `src/pages/pmr/Channels.tsx` na mapowanie z `PMR_CHANNELS` oraz dodać sub-nawigację między `Plan` i `Tests`.
+- [x] Przepisano statyczną tabelę w `src/pages/pmr/Channels.tsx` na mapowanie z `PMR_CHANNELS` (`src/data/bit-config.ts`), usunięto stare klasy `text-slate-*` i dodano ostrzeżenie o braku CTCSS na K1 SOS.
 
 ---
 
