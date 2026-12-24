@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mBiT.pm — Ściągawka polowa A4 (bez JS)</title>
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      line-height: 1.35;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .sheet { max-width: 820px; margin: 0 auto; }
+    header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 2px 0 0; font-size: 18px; line-height: 1.15; }
+    .eyebrow { margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #92400e; font-weight: 700; }
+    .meta { margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 10px; color: #475569; }
+    .grid { column-count: 2; column-gap: 12px; }
+    @media (max-width: 600px) { .grid { column-count: 1; } }
+    section {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      border: 1px solid #94a3b8;
+      border-radius: 3px;
+      padding: 7px 8px;
+      margin-bottom: 8px;
+    }
+    h2 {
+      margin: 0 0 5px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .red { color: #991b1b; }
+    .amber { color: #92400e; }
+    .green { color: #065f46; }
+    .cyan { color: #155e75; }
+    .mono { font-family: ui-monospace, Consolas, monospace; }
+    ul, ol { margin: 0; padding-left: 16px; }
+    li { margin-bottom: 2px; }
+    table { width: 100%; border-collapse: collapse; font-family: ui-monospace, Consolas, monospace; font-size: 10px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 1px 3px; text-align: left; }
+    .sos-box { border: 1px solid #991b1b; padding: 5px; margin-bottom: 4px; font-family: ui-monospace, Consolas, monospace; font-weight: 700; }
+    .note { margin: 4px 0 0; font-size: 9.5px; color: #334155; }
+    footer { border-top: 1px solid #94a3b8; margin-top: 8px; padding-top: 5px; font-size: 9px; color: #475569; }
+    .bar { margin-bottom: 10px; font-size: 11px; }
+    @media print {
+      body { padding: 0; font-size: 9.5pt; }
+      .bar { display: none; }
+      .grid { column-count: 2; column-gap: 5mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <p class="bar">
+      Wersja statyczna (działa bez JavaScript i offline). <a href="./">Wróć do serwisu mBiT.pm</a> · Druk: Ctrl+P (A4, skala 100%).
+    </p>
+    <header>
+      <div>
+        <p class="eyebrow">mBiT.pm · Karta polowa (bez JS)</p>
+        <h1>Łączność awaryjna — Bydgoszcz &amp; Toruń</h1>
+      </div>
+      <p class="meta">A4 · v1.1 · stan: 24.12.2026</p>
+    </header>
+
+    <div class="grid">
+      <section>
+        <h2 class="red">Alarm / SOS (zwyczaje vs 112)</h2>
+        <div class="sos-box">
+          <div class="red">112 — telefon / GSM (służby)</div>
+          <div>PMR K1 · 446.00625 MHz (bez CTCSS!)</div>
+          <div>CB K9 · 27.060 MHz AM (PL; CEPT 27.065)</div>
+        </div>
+        <p class="note">[ZWYCZAJ] PMR K1 i CB K9 nie mają ustawowego nasłuchu służb — nie zastępują 112. Nie włączaj CTCSS/DCS na kanale alarmowym.</p>
+      </section>
+
+      <section>
+        <h2 class="amber">PMR446 · 16 kanałów · 12,5 kHz · 0,5 W ERP</h2>
+        <table>
+          <thead><tr><th>K</th><th>MHz</th><th>K</th><th>MHz</th></tr></thead>
+          <tbody>
+            <tr><td class="red"><strong>1</strong></td><td class="red">446.00625</td><td>9</td><td>446.10625</td></tr>
+            <tr><td class="amber"><strong>2</strong></td><td class="amber">446.01875</td><td>10</td><td>446.11875</td></tr>
+            <tr><td class="green"><strong>3</strong></td><td class="green">446.03125</td><td>11</td><td>446.13125</td></tr>
+            <tr><td>4</td><td>446.04375</td><td class="amber"><strong>12</strong></td><td class="amber">446.14375</td></tr>
+            <tr><td>5</td><td>446.05625</td><td>13</td><td>446.15625</td></tr>
+            <tr><td>6</td><td>446.06875</td><td>14</td><td>446.16875</td></tr>
+            <tr><td>7</td><td>446.08125</td><td>15</td><td>446.18125</td></tr>
+            <tr><td class="cyan"><strong>8</strong></td><td class="cyan">446.09375</td><td>16</td><td>446.19375</td></tr>
+          </tbody>
+        </table>
+        <p class="note"><strong class="red">1 SOS</strong> · <strong class="amber">2 testy</strong> · <strong class="green">3 góry (107.2)</strong> · <strong class="cyan">8 EU</strong> · <strong class="amber">12 zapas</strong></p>
+      </section>
+
+      <section>
+        <h2 class="amber">CB Radio · 27 MHz (raster PL „zera”)</h2>
+        <ul class="mono">
+          <li class="red"><strong>K9</strong> ratunkowy: 27.060 AM (CEPT .065)</li>
+          <li class="amber"><strong>K19</strong> drogowy: 27.180 AM (CEPT .185)</li>
+          <li class="amber"><strong>K28</strong> BiT: 27.280 AM (CEPT .285)</li>
+          <li><strong>K20</strong> lokalny: 27.200 (CEPT .205)</li>
+        </ul>
+        <p class="note">W Polsce na AM wybierz tryb PL („zera”). Moc: 4 W AM/FM, 12 W SSB PEP.</p>
+      </section>
+
+      <section>
+        <h2 class="green">Sieci mesh · EU_868 (max 500 mW ERP)</h2>
+        <ul class="mono">
+          <li class="green"><strong>Meshtastic:</strong> 869.525 MHz · LONG_FAST</li>
+          <li class="cyan"><strong>MeshCore:</strong> 869.618 · BW 62.5 · SF8 · CR8</li>
+          <li><strong>Hash (CLI):</strong> set path.hash.mode 1 (2B)</li>
+        </ul>
+        <p class="note">Duty cycle ≤ 10% (okno 1 h) w 869.4–869.65 MHz. Z zewnętrzną anteną obniż moc TX (500 mW ERP = 29,14 dBm EIRP). LONG_FAST i MEDIUM_FAST się nie słyszą.</p>
+      </section>
+
+      <section>
+        <h2 class="red">Wywołanie pomocy — kolejność</h2>
+        <ol>
+          <li>Nasłuchaj 5 s — upewnij się, że kanał jest wolny.</li>
+          <li><strong>„Mayday, Mayday, Mayday” / „Pomocy” — tu [znak / imię].</strong></li>
+          <li>Podaj pozycję (miejscowość, ulica, punkt orientacyjny, GPS).</li>
+          <li>Co się stało, ile osób, stan rannych, jaka pomoc potrzebna.</li>
+          <li>Powtarzaj co 30–60 s; po wywołaniu zwolnij PTT i słuchaj.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="amber">Testy łączności</h2>
+        <ul>
+          <li class="mono"><strong>13. dzień miesiąca · 20:00</strong></li>
+          <li class="mono"><strong>Ostatnia sobota miesiąca · 20:00</strong></li>
+          <li>PMR K2 (446.01875), zapas K12 (446.14375)</li>
+          <li>CB K13 AM lub K11 USB</li>
+          <li>SP2: 145.500 / 433.500 MHz FM (z pozwoleniem UKE)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="cyan">Krótkofalarstwo SP2 &amp; nasłuch RTV</h2>
+        <ul class="mono">
+          <li>2 m wywoławczy: 145.500 MHz FM (TX = pozwolenie)</li>
+          <li>70 cm wywoławczy: 433.500 MHz FM (TX = pozwolenie)</li>
+          <li>RCN Solec Kujawski: LW 225 kHz (PR1, odbiór)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="cyan">Kody Q (skrót)</h2>
+        <p class="mono" style="margin:0; font-size:9.5px;">
+          <strong>QRZ</strong> kto woła · <strong>QSL</strong> potwierdzam · <strong>QTH</strong> pozycja · <strong>QSO</strong> łączność ·
+          <strong>QRM</strong> zakłócenia stacji · <strong>QRN</strong> atmosferyczne · <strong>QSB</strong> zaniki ·
+          <strong>QSY</strong> zmiana częst. · <strong>QRX</strong> czekaj · <strong>QRT</strong> kończę · <strong>QRP</strong> mała moc · <strong>QRV</strong> gotów
+        </p>
+      </section>
+
+      <section>
+        <h2 class="amber">Alfabet fonetyczny NATO/ICAO</h2>
+        <p class="mono" style="margin:0; font-size:9px; line-height:1.45;">
+          A Alfa · B Bravo · C Charlie · D Delta · E Echo · F Foxtrot · G Golf · H Hotel · I India · J Juliett · K Kilo · L Lima · M Mike · N November · O Oscar · P Papa · Q Quebec · R Romeo · S Sierra · T Tango · U Uniform · V Victor · W Whiskey · X X-ray · Y Yankee · Z Zulu
+        </p>
+      </section>
+    </div>
+
+    <footer>
+      mBiT.pm — Mesh Bydgoszcz i Toruń · wersja statyczna bez JavaScript · stan: 24.12.2026.
+      Kanały poza 112 mają charakter zwyczajowy. Zawsze weryfikuj lokalne ustalenia.
+    </footer>
+  </div>
+</body>
+</html>

@@ -40,7 +40,9 @@ export default function ResourcesPage() {
     {
       title: 'MeshCore',
       items: [
-        { name: 'Portal PL', href: 'https://lorameshcore.pl', desc: 'Polskie materiały, aktualne presety EU/UK Narrow.' },
+        { name: 'MeshCore Official (meshcore.io)', href: 'https://meshcore.io', desc: 'Oficjalna strona projektu, dokumentacja (docs.meshcore.io) i web-flasher.' },
+        { name: 'MeshCore Polska', href: 'https://meshcorepolska.org', desc: 'Polska społeczność, dokumentacja i mapa repeaterów EU/UK Narrow.' },
+        { name: 'MeshMapper Bydgoszcz (bzg)', href: 'https://bzg.meshmapper.net', desc: 'Regionalna mapa realnego pokrycia MeshCore w rejonie BiT.' },
         { name: 'Diver: przewodniki', href: 'https://diver.net.pl/meshcore', desc: 'Instrukcje i dobre praktyki wdrożeń.' }
       ]
     },
@@ -114,9 +116,13 @@ export default function ResourcesPage() {
       ]
     },
     {
-      title: 'Lokalne społeczności',
+      title: 'Lokalne społeczności i mapy',
       items: [
-        { name: 'Meshtastic Bydgoszcz (Telegram)', href: 'https://t.me/meshtasticbdg', desc: 'Kanał społeczności lokalnej.' },
+        { name: 'Loranet.pl — mapa Meshtastic PL', href: 'https://loranet.pl', desc: 'Polska mapa węzłów Meshtastic i wykaz presetów w miastach.' },
+        { name: 'Przemienniki.eu — mapa SP2/PL', href: 'https://przemienniki.eu', desc: 'Aktualny wykaz przemienników krótkofalarskich i raportów działania.' },
+        { name: 'SP2PUT (Politechnika Bydgoska)', href: 'https://sp2put.pl', desc: 'Lokalny klub krótkofalowców — testy i pomiary w Bydgoszczy.' },
+        { name: 'BIP UKE — urządzenia bez pozwolenia', href: 'https://bip.uke.gov.pl/pozwolenia-radiowe/urzadzenia-niewymagajace-pozwolenia-/', desc: 'Oficjalne podstawy prawne dla PMR446, CB i SRD 868 MHz.' },
+        { name: 'Meshtastic Bydgoszcz (Telegram)', href: 'https://t.me/meshtasticbdg', desc: 'Kanał społeczności lokalnej (link do okresowej weryfikacji).' },
         { name: 'SR3WLK — Winlink', href: 'https://sr3wlk.pl', desc: 'Polski portal Winlink i zasoby.' }
       ]
     }

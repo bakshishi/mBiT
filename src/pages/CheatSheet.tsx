@@ -137,7 +137,11 @@ export default function CheatSheetPage() {
 
       <p className="mb-4 rounded-md border border-field-border bg-field-recessed px-3 py-2 text-xs text-field-muted print:hidden">
         <strong className="font-semibold text-field-text">Druk:</strong> A4, skala 100%, marginesy domyślne.
-        Dla formatu A5 wybierz skalę ok. 71%. Karta jest czytelna również bez drukowania teł.
+        Dla formatu A5 wybierz skalę ok. 71%. Karta jest czytelna również bez drukowania teł. Dostępna także{' '}
+        <a className="text-signal-amber font-medium hover:underline" href="sciagawka.html">
+          wersja statyczna bez JavaScript
+        </a>
+        .
       </p>
 
       {/* Printable field card */}

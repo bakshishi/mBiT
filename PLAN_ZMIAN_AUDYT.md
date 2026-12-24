@@ -47,13 +47,15 @@ Dokument roboczy pozwalający płynnie kontynuować wdrożenie zmian z audytu Ge
 
 ---
 
-## Krok 3 — Sekcja regionalna BiT i odporność offline (kolejna sesja)
-- [ ] Utworzyć `/#/region` z opisem **Bydgoszczy, Torunia** oraz korytarza **Solec Kujawski (DK10, Puszcza Bydgoska) ↔ Zławieś Wielka (DK80, krawędź wysoczyzny)**:
-  - tabela przemienników SP2 (każdy status oznaczony do weryfikacji terenowej),
-  - analiza wpływu Doliny Dolnej Wisły i lasów na 868 / 446 / 27 MHz,
-  - szablon tabeli lokalnych węzłów do uzupełnienia przez społeczność (bez danych prywatnych i adresów domowych).
-- [ ] Odświeżyć linki w `Resources.tsx` i `Footer.tsx` (`bzg.meshmapper.net`, `loranet.pl`, `meshcore.io`, `meshcorepolska.org`, `przemienniki.eu`, BIP UKE, SP2PUT — zweryfikować każdy URL przed wpisaniem).
-- [ ] Wygenerować statyczny fallback `/sciagawka.html` (działający bez JS i offline).
+## Krok 3 — Sekcja regionalna BiT i odporność offline (ukończone 24.12.2026)
+- [x] Rozbudowano `/#/region` ([`src/pages/Region.tsx`](src/pages/Region.tsx)) o opis **Bydgoszczy, Torunia** oraz korytarza **Solec Kujawski (DK10, Puszcza Bydgoska) ↔ Zławieś Wielka (DK80, krawędź wysoczyzny)**:
+  - tabela przemienników SP2 (SR2BG, SR2BY, SR2UVF, SR2BC, SR2T, SR2K, SR2SWR — wszystkie statusy oznaczone `DO POTWIERDZENIA`, wzmianka o wykreśleniu historycznego SR2B),
+  - sekcja obiektów RTV do nasłuchu (RTCN Trzeciewiec FM/TV, RCN Solec Kujawski LW 225 kHz),
+  - analiza wpływu Doliny Dolnej Wisły i lasów na 868 / 446 / 27 MHz + wzmianka o filtrze SAW 868/869 MHz,
+  - prywatnościowo bezpieczny szablon tabeli lokalnych węzłów do uzupełnienia przez społeczność (bez adresów domowych i nazwisk).
+- [x] Odświeżono linki w `Resources.tsx` i `Footer.tsx` (`bzg.meshmapper.net`, `loranet.pl`, `meshcore.io`, `meshcorepolska.org`, `przemienniki.eu`, BIP UKE, SP2PUT).
+- [x] Dodano statyczny fallback [`public/sciagawka.html`](public/sciagawka.html) (działa bez JS i offline; kopiowany do `dist/sciagawka.html`).
+- [x] Weryfikacja: `npm run typecheck` i `npm run build` (0 błędów).
 
 ---
 

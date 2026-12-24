@@ -55,6 +55,11 @@ export default function Footer() {
                 Ściągawka polowa A4 (PDF)
               </NavLink>
             </li>
+            <li>
+              <a className="text-field-muted hover:text-signal-amber transition-colors" href="sciagawka.html">
+                Ściągawka statyczna (bez JS)
+              </a>
+            </li>
           </ul>
         </section>
 
@@ -66,12 +71,24 @@ export default function Footer() {
             <li>
               <a
                 className="inline-flex items-center gap-1.5 text-field-muted hover:text-signal-amber transition-colors"
-                href="https://meshmap.net/"
+                href="https://bzg.meshmapper.net"
                 rel="noopener noreferrer"
                 target="_blank"
-                aria-label="Mapa węzłów Meshtastic MeshMap"
+                aria-label="Regionalna mapa MeshMapper Bydgoszcz"
               >
-                <span>MeshMap.net — Mapa węzłów na żywo</span>
+                <span>bzg.meshmapper.net — Pokrycie BiT (MeshCore)</span>
+                <ExternalLink size={13} aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                className="inline-flex items-center gap-1.5 text-field-muted hover:text-signal-amber transition-colors"
+                href="https://loranet.pl"
+                rel="noopener noreferrer"
+                target="_blank"
+                aria-label="Polska mapa węzłów Meshtastic Loranet.pl"
+              >
+                <span>Loranet.pl — Mapa Meshtastic PL</span>
                 <ExternalLink size={13} aria-hidden="true" />
               </a>
             </li>
