@@ -70,13 +70,13 @@ export default function HomePage() {
 
             {/* Tactical Status Pill */}
             <div className="mt-6 inline-flex flex-wrap items-center gap-y-1 gap-x-3 text-xs font-mono text-field-faint border-t border-field-border/60 pt-4">
-              <span>EU: 869.525 MHz</span>
+              <span>EU_868: 869.525 MHz</span>
               <span className="text-field-border">|</span>
-              <span>Preset: LONG_FAST</span>
+              <span>Preset: LONG_FAST (domyślny BiT)</span>
               <span className="text-field-border">|</span>
               <span>Hop Limit: 3</span>
               <span className="text-field-border">|</span>
-              <span>Duty Cycle: 10%/h</span>
+              <span>Duty Cycle: ≤ 10% (okno 1 h)</span>
             </div>
           </div>
 
@@ -90,7 +90,7 @@ export default function HomePage() {
               />
               <div className="p-3 text-xs font-mono flex items-center justify-between text-field-muted bg-field-card">
                 <span>Topografia: Dolina Dolnej Wisły</span>
-                <span className="text-mesh-green font-semibold">● Węzły aktywne</span>
+                <span className="text-mesh-green font-semibold">BiT · Solec Kuj. · Zławieś W.</span>
               </div>
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-center justify-between p-2 rounded bg-field-recessed border border-field-border/60">
                   <span className="font-semibold text-field-text">MeshCore</span>
-                  <span className="text-rf-cyan">869.618 MHz · 2-Byte Hash</span>
+                  <span className="text-rf-cyan text-right">869.618 MHz · BW 62.5 · SF8 · 2B</span>
                 </li>
                 <li className="flex items-center justify-between p-2 rounded bg-field-recessed border border-field-border/60">
                   <span className="font-semibold text-field-text">Reticulum</span>
@@ -175,19 +175,22 @@ export default function HomePage() {
               </p>
 
               <ul className="mt-4 space-y-2.5 text-xs font-mono">
-                <li className="flex items-center justify-between p-2 rounded bg-emergency-red/10 border border-emergency-red/30">
-                  <span className="font-semibold text-emergency-red">PMR Kanał 1 (SOS)</span>
-                  <span className="text-emergency-red font-bold">446.00625 MHz</span>
+                <li className="flex items-center justify-between gap-2 p-2 rounded bg-emergency-red/10 border border-emergency-red/30">
+                  <span className="font-semibold text-emergency-red">PMR K-1 (SOS · zwyczaj)</span>
+                  <span className="text-emergency-red font-bold shrink-0">446.00625 MHz</span>
                 </li>
-                <li className="flex items-center justify-between p-2 rounded bg-field-recessed border border-field-border/60">
-                  <span className="font-semibold text-field-text">PMR K-2 (Testy)</span>
-                  <span className="text-signal-amber">446.01875 MHz</span>
+                <li className="flex items-center justify-between gap-2 p-2 rounded bg-field-recessed border border-field-border/60">
+                  <span className="font-semibold text-field-text">PMR K-2 (Testy · zwyczaj)</span>
+                  <span className="text-signal-amber shrink-0">446.01875 MHz</span>
                 </li>
-                <li className="flex items-center justify-between p-2 rounded bg-field-recessed border border-field-border/60">
-                  <span className="font-semibold text-field-text">CB K-19 (Trasa) / K-28</span>
-                  <span className="text-field-text">27.185 / 27.285 MHz</span>
+                <li className="flex items-center justify-between gap-2 p-2 rounded bg-field-recessed border border-field-border/60">
+                  <span className="font-semibold text-field-text">CB K-19 / K-28 (PL „zera”)</span>
+                  <span className="text-field-text shrink-0">27.180 / 27.280 AM</span>
                 </li>
               </ul>
+              <p className="mt-2.5 text-[11px] text-field-faint leading-snug">
+                [ZWYCZAJ] PMR K-1 nie ma gwarantowanego nasłuchu służb — w zagrożeniu życia dzwoń na 112. CB w Polsce: raster „zera” (CEPT: 27.185 / 27.285 MHz).
+              </p>
             </div>
 
             <div className="mt-5 pt-4 border-t border-field-border flex items-center justify-between text-xs">

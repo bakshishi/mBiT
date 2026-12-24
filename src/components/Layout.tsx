@@ -1,6 +1,6 @@
 /**
  * File: Layout.tsx
- * Purpose: App shell layout with SkipLink, Header, Footer, main Outlet and CookieBanner.
+ * Purpose: App shell layout with SkipLink, Header, Footer and main Outlet.
  */
 
 import React from 'react'
@@ -8,7 +8,6 @@ import { Outlet } from 'react-router'
 import SkipLink from './SkipLink'
 import Header from './Header'
 import Footer from './Footer'
-import CookieBanner from './CookieBanner'
 import RouteChangeScroll from './RouteChangeScroll'
 
 /**
@@ -29,7 +28,6 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <CookieBanner />
     </div>
   )
 }

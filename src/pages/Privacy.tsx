@@ -39,9 +39,10 @@ export default function PrivacyPage() {
         </ul>
       </Section>
 
-      <Section id="cookies" title="Pliki cookies i podobne technologie">
+      <Section id="cookies" title="Pliki cookies i pamięć przeglądarki">
         <p>
-          Serwis nie ustawia plików cookies. W pamięci przeglądarki (localStorage) zapisujemy jedynie Twój wybór z banera cookies. Nie stosujemy analityki ani śledzenia.
+          Serwis nie ustawia plików cookies, nie stosuje analityki ani śledzenia i nie ładuje zewnętrznych skryptów czy czcionek.
+          W pamięci przeglądarki (<code className="font-mono text-sm">localStorage</code>) zapisujemy wyłącznie Twój wybór motywu graficznego (<code className="font-mono text-sm">mbit_theme</code>: jasny/ciemny), co jako ustawienie niezbędne do usługi żądanej przez użytkownika nie wymaga zgody ani banera (art. 399 ust. 3 Prawa komunikacji elektronicznej, Dz.U. 2024 poz. 1221).
         </p>
       </Section>
 

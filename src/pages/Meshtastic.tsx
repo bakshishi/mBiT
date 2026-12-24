@@ -48,12 +48,53 @@ export default function MeshtasticPage() {
 
       <div className="mt-8 grid gap-8">
         <Section id="law" title="Prawo i ograniczenia w Polsce/UE">
-          <ul className="list-disc pl-5">
+          <ul className="list-disc pl-5 space-y-1">
             <li>Zakres: EU_868 (869.40–869.65 MHz). Domyślna częstotliwość LONG_FAST: 869.525 MHz.</li>
-            <li>Duty cycle: 10%/h (rolling window). Przekroczenie powoduje wstrzymanie TX w oprogramowaniu (o ile nie nadpisano).</li>
-            <li>Moc i ERP: stosować się do lokalnych limitów (typowo do +27 dBm ERP). Antena i instalacja muszą być zgodne z przepisami.</li>
+            <li>Duty cycle: <strong>≤ 10% w ruchomym oknie 1 h</strong> (maks. 6 min nadawania/h). Przekroczenie powoduje wstrzymanie TX w oprogramowaniu; wyłączenie limitu (np. tryb HAM / <code className="font-mono text-xs">override_duty_cycle</code>) nie legalizuje przekraczania limitu SRD.</li>
+            <li><strong>ERP vs EIRP:</strong> limit <strong>500 mW ERP</strong> (26,99 dBm ERP) odpowiada <strong>29,14 dBm EIRP</strong>. Z anteną zewnętrzną o większym zysku trzeba obniżyć moc TX w firmware (przy założeniu ~1 dB strat kabla: 6 dBi → maks. ~24 dBm TX, 8 dBi → ~22 dBm TX, 10 dBi → ~20 dBm TX).</li>
             <li>Wspólny preset i parametry radiowe są wymagane dla łączności z innymi węzłami w regionie.</li>
           </ul>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full max-w-xl border-collapse text-xs font-mono border border-field-border">
+              <thead>
+                <tr className="bg-field-recessed text-field-text">
+                  <th className="border border-field-border px-2 py-1.5 text-left">Zysk anteny</th>
+                  <th className="border border-field-border px-2 py-1.5 text-left">Maks. TX (straty 1 dB)</th>
+                  <th className="border border-field-border px-2 py-1.5 text-left">Uwaga dla 22 / 27 dBm</th>
+                </tr>
+              </thead>
+              <tbody className="text-field-muted">
+                <tr>
+                  <td className="border border-field-border px-2 py-1">2,15 dBi (dipol)</td>
+                  <td className="border border-field-border px-2 py-1 text-mesh-green">~28,0 dBm</td>
+                  <td className="border border-field-border px-2 py-1">OK bez redukcji</td>
+                </tr>
+                <tr>
+                  <td className="border border-field-border px-2 py-1">5 dBi</td>
+                  <td className="border border-field-border px-2 py-1 text-mesh-green">~25,1 dBm</td>
+                  <td className="border border-field-border px-2 py-1">Płytki 27 dBm: obniżyć</td>
+                </tr>
+                <tr>
+                  <td className="border border-field-border px-2 py-1">6 dBi</td>
+                  <td className="border border-field-border px-2 py-1 text-signal-amber">~24,1 dBm</td>
+                  <td className="border border-field-border px-2 py-1">Płytki 27 dBm: obniżyć</td>
+                </tr>
+                <tr>
+                  <td className="border border-field-border px-2 py-1">8 dBi</td>
+                  <td className="border border-field-border px-2 py-1 text-signal-amber">~22,1 dBm</td>
+                  <td className="border border-field-border px-2 py-1">Granica dla SX1262 (22 dBm)</td>
+                </tr>
+                <tr>
+                  <td className="border border-field-border px-2 py-1">10 dBi</td>
+                  <td className="border border-field-border px-2 py-1 text-emergency-red">~20,1 dBm</td>
+                  <td className="border border-field-border px-2 py-1">Obniżyć także na SX1262!</td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="mt-1.5 text-[11px] text-field-faint">
+              Wzór: <code className="font-mono">TX_max = 29,14 dBm − zysk_dBi + straty_kabla_dB</code>. Większy zysk daje wysokość montażu anteny (i filtr SAW 868 MHz) niż przekraczanie mocy.
+            </p>
+          </div>
         </Section>
 
         <Section id="use" title="Zastosowania">
@@ -89,28 +130,34 @@ export default function MeshtasticPage() {
 
         <Section id="presets" title="Presety modemów (skrót)">
           <div className="mt-3 grid gap-3">
-            <details className="rounded-lg bg-white p-4 ring-1 ring-slate-200">
-              <summary className="font-medium cursor-pointer">LONG_FAST — domyślny (Bydgoszcz)</summary>
-              <ul className="mt-2 list-disc pl-5">
+            <details className="rounded-lg bg-field-card border border-field-border p-4 text-field-text">
+              <summary className="font-medium cursor-pointer">LONG_FAST — domyślny (Bydgoszcz / Toruń)</summary>
+              <ul className="mt-2 list-disc pl-5 text-sm text-field-muted">
                 <li>Bandwidth: 250 kHz</li>
                 <li>SF: 11</li>
                 <li>Data rate: ~1.07 kbps</li>
-                <li>Link budget: ~153 dB</li>
-                <li>Balans zasięg/prędkość; dobry w miastach i podmiejskich.</li>
+                <li>Link budget: ~151–153 dB</li>
+                <li>Balans zasięg/prędkość; wciąż pozostawiamy jako domyślny w mBiT.pm dla regionu BiT.</li>
               </ul>
             </details>
-            <details className="rounded-lg bg-white p-4 ring-1 ring-slate-200">
-              <summary className="font-medium cursor-pointer">MEDIUM_FAST — gęste sieci</summary>
-              <ul className="mt-2 list-disc pl-5">
+            <details className="rounded-lg bg-field-card border border-field-border p-4 text-field-text">
+              <summary className="font-medium cursor-pointer">MEDIUM_FAST — gęste sieci (testowane w PL)</summary>
+              <ul className="mt-2 list-disc pl-5 text-sm text-field-muted">
                 <li>Bandwidth: 250 kHz</li>
                 <li>SF: 9</li>
-                <li>Wyższa przepustowość, mniejszy zasięg; rozważ gdy sieć jest duża i gęsta.</li>
+                <li>Data rate: ~3.52 kbps (~3× krótszy czas w eterze niż LONG_FAST).</li>
+                <li>Wyższa przepustowość, mniejszy zasięg; w części dużych miast w Polsce trwa migracja na MEDIUM_FAST.</li>
               </ul>
             </details>
           </div>
-          <p className="mt-3">
-            Oficjalny blog Meshtastic sugeruje przejście z LongFast na Medium/Short w gęstych sieciach (orientacyjnie powyżej ok. 60 węzłów, zwłaszcza w miastach), by ograniczyć kolizje. Zmiana presetu wymaga koordynacji całej społeczności — wszystkie nody muszą używać tego samego presetu.
-          </p>
+          <div className="mt-3 rounded-lg border border-signal-amber/40 bg-signal-amber-soft p-3 text-xs text-field-text space-y-1.5">
+            <p>
+              <strong>Uwaga o kompatybilności:</strong> węzły na <code className="font-mono">LONG_FAST</code> i <code className="font-mono">MEDIUM_FAST</code> <strong>wzajemnie się nie słyszą</strong>. Presetów Turbo (500 kHz) nie używaj w EU_868 (podpasmo ma szerokość 250 kHz).
+            </p>
+            <p>
+              <strong>Dlaczego widzę nody, ale brak wiadomości?</strong> Lista węzłów często wypełnia się z rzadkich pakietów pozycji/NodeInfo (albo przez mosty), podczas gdy rzeczywisty ruch na kanale publicznym w danym mieście bywa mały lub część lokalnej sieci testuje inny preset (np. MEDIUM_FAST). Najlepiej sprawdzić oba w terenie i uzgodnić ustawienie z lokalną grupą.
+            </p>
+          </div>
         </Section>
 
         <Section id="roles" title="Role nodów">

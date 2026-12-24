@@ -16,19 +16,20 @@ export default function CookiesPage() {
   return (
     <PageContainer
       title="Polityka Cookies"
-      intro="Serwis mBiT.pm nie ustawia plików cookies. Zapamiętanie Twojego wyboru w banerze odbywa się w pamięci przeglądarki (localStorage)."
+      intro="Serwis mBiT.pm nie ustawia plików cookies i nie wyświetla banera zgody. W pamięci przeglądarki (localStorage) zapisujemy wyłącznie Twój wybór motywu graficznego."
     >
-      <Section id="what" title="Jakie cookies wykorzystujemy?">
+      <Section id="what" title="Co zapisujemy w przeglądarce?">
         <ul className="list-disc pl-6 space-y-2">
-          <li>Zapisujemy wyłącznie jeden wpis w localStorage przeglądarki („cookie-consent”) z Twoim wyborem w banerze. Nie jest on wysyłany na serwer.</li>
-          <li>Nie używamy analityki, śledzących ani marketingowych cookies. Wybór „Akceptuj”/„Odrzuć” nie zmienia działania serwisu.</li>
+          <li>Zapisujemy wyłącznie jeden klucz w <code className="font-mono text-sm">localStorage</code> (<code className="font-mono text-sm">mbit_theme</code>) z wyborem motywu jasny/ciemny. Nie jest on wysyłany na żaden serwer.</li>
+          <li>Nie używamy plików cookies, analityki, pikselów śledzących ani zewnętrznych czcionek czy skryptów.</li>
+          <li>Zgodnie z art. 399 ust. 3 ustawy – Prawo komunikacji elektronicznej (Dz.U. 2024 poz. 1221) przechowywanie wyłącznie ustawień niezbędnych dla usługi żądanej przez użytkownika nie wymaga zgody ani banera cookies.</li>
         </ul>
       </Section>
 
-      <Section id="control" title="Jak kontrolować cookies?">
+      <Section id="control" title="Jak wyczyścić dane strony?">
         <ul className="list-disc pl-6 space-y-2">
-          <li>W każdej chwili możesz usunąć dane strony w ustawieniach przeglądarki.</li>
-          <li>Usunięcie danych strony (localStorage) spowoduje ponowne wyświetlenie banera.</li>
+          <li>W każdej chwili możesz usunąć dane witryny w ustawieniach przeglądarki.</li>
+          <li>Usunięcie <code className="font-mono text-sm">localStorage</code> przywróci motyw zgodny z ustawieniem systemu operacyjnego.</li>
         </ul>
       </Section>
 

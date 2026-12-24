@@ -114,7 +114,7 @@ export default function Footer() {
             </li>
             <li>
               <NavLink className="text-field-muted hover:text-signal-amber transition-colors" to="/cookies">
-                Polityka Cookies (brak śledzenia)
+                Cookies i localStorage (brak cookies)
               </NavLink>
             </li>
             <li>

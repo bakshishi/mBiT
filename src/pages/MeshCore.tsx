@@ -47,10 +47,10 @@ export default function MeshCorePage() {
         </Section>
 
         <Section id="law" title="Prawo i ograniczenia w Polsce/UE">
-          <ul className="list-disc pl-5">
-            <li>Zakres EU_868 (m.in. 869.4–869.65 MHz). Należy zachować zgodność z lokalnymi przepisami ETSI.</li>
-            <li>Duty cycle: 10%/h – planuj ruch umiarkowanie, bez nadmiarowych beaconów.</li>
-            <li>ERP i anteny: stosuj dopuszczalne moce i legalne instalacje antenowe.</li>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Zakres EU_868 (podpasmo 869.4–869.65 MHz). Należy zachować zgodność z regulacjami UE/UKE dla urządzeń SRD.</li>
+            <li><strong>Duty cycle ≤ 10% (okno 1 h):</strong> zwróć uwagę, że domyślne ustawienia w niektórych konfiguracjach MeshCore potrafią pozwalać na 50% airtime — dla Europy koryguj limit pod ≤ 10% i unikaj nadmiarowych beaconów.</li>
+            <li><strong>ERP vs EIRP (500 mW ERP = 29,14 dBm EIRP):</strong> przy zewnętrznej antenie bazowej 6–10 dBi obniż moc TX w konfiguracji urządzenia (szczegóły w tabeli na stronie <a className="text-signal-amber hover:underline" href="#/meshtastic#law">Meshtastic</a>).</li>
           </ul>
         </Section>
 
@@ -97,8 +97,13 @@ export default function MeshCorePage() {
               </ul>
             </div>
 
-            <div className="rounded-lg border border-signal-amber/40 bg-signal-amber-soft p-3 text-xs text-field-text">
-              ⚠️ <strong>Wymaganie firmware:</strong> Obsługa trybu 2-bajtowego wymaga oprogramowania układowego w wersji <strong>1.14.1 lub nowszej</strong>. Starsze wersje firmware nie rozpoznają pakietów wielobajtowych i mogą je ignorować.
+            <div className="rounded-lg border border-signal-amber/40 bg-signal-amber-soft p-3 text-xs text-field-text space-y-1">
+              <p>
+                ⚠️ <strong>Wymaganie firmware i kolejność wdrożenia:</strong> Obsługa trybu 2-bajtowego wymaga oprogramowania układowego w wersji <strong>1.14.1 lub nowszej</strong>. Starsze repeatery (&lt; v1.14) mogą cicho odrzucać pakiety wielobajtowe.
+              </p>
+              <p>
+                Wartością w CLI jest <em>liczba bajtów minus jeden</em>: <code className="font-mono">0</code> = 1 bajt, <code className="font-mono">1</code> = 2 bajty (nie 2!), <code className="font-mono">2</code> = 3 bajty. Ustawienie na repeaterze dotyczy tylko jego advertów; dla wiadomości przełącz tryb w aplikacji Companion (z resetem zapisanych ścieżek kontaktów).
+              </p>
             </div>
 
             <div>

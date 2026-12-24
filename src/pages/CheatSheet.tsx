@@ -180,15 +180,15 @@ export default function CheatSheetPage() {
 
         <div className="cheat-grid grid gap-4 md:grid-cols-2">
           {/* SOS */}
-          <Panel title="Alarm / SOS" accent="text-emergency-red">
+          <Panel title="Alarm / SOS (zwyczaje vs 112)" accent="text-emergency-red">
             <div className="rounded border border-emergency-red/40 bg-emergency-red/10 p-2 font-mono text-[11px] leading-relaxed">
-              <p className="font-bold text-emergency-red">112 — telefon / GSM</p>
-              <p className="text-field-text">PMR K1 · 446.00625 MHz · CTCSS 67.0</p>
-              <p className="text-field-text">CB K9 · 27.065 MHz AM</p>
+              <p className="font-bold text-emergency-red">112 — telefon / GSM (służby)</p>
+              <p className="text-field-text">PMR K1 · 446.00625 MHz (bez CTCSS!)</p>
+              <p className="text-field-text">CB K9 · 27.060 MHz AM (PL; CEPT 27.065)</p>
             </div>
             <p className="mt-2 text-[10.5px] leading-relaxed text-field-muted">
-              Kanał 1 PMR (konwencja środowiskowa) i 9 CB są przeznaczone wyłącznie dla zagrożenia życia.
-              Nie prowadź na nich rozmów.
+              [ZWYCZAJ] PMR K1 i CB K9 nie mają ustawowego nasłuchu służb ratunkowych — nie zastępują 112.
+              Nie włączaj CTCSS/DCS na kanale alarmowym, bo zablokujesz odbiór wołań bez tonu.
             </p>
           </Panel>
 
@@ -231,30 +231,28 @@ export default function CheatSheetPage() {
           </Panel>
 
           {/* CB */}
-          <Panel title="CB Radio · 27 MHz" accent="text-signal-amber">
+          <Panel title="CB Radio · 27 MHz (raster PL „zera”)" accent="text-signal-amber">
             <ul className="space-y-1 font-mono text-[10.5px] leading-tight">
-              <FreqLine label="K9 · ratunkowy" value="27.065 MHz AM" tone="text-emergency-red" />
-              <FreqLine label="K19 · drogowy" value="27.185 MHz AM" tone="text-signal-amber" />
-              <FreqLine label="K28 · regionalny" value="27.285 MHz AM/FM" tone="text-signal-amber" />
-              <FreqLine label="K20 · lokalny" value="27.205 MHz" tone="text-field-text" />
+              <FreqLine label="K9 · ratunkowy" value="27.060 AM (CEPT .065)" tone="text-emergency-red" />
+              <FreqLine label="K19 · drogowy" value="27.180 AM (CEPT .185)" tone="text-signal-amber" />
+              <FreqLine label="K28 · regionalny" value="27.280 AM (CEPT .285)" tone="text-signal-amber" />
+              <FreqLine label="K20 · lokalny" value="27.200 (CEPT .205)" tone="text-field-text" />
             </ul>
             <p className="mt-1.5 text-[9.5px] leading-snug text-field-muted">
-              K28 = wywoławczy Bydgoszcz/Toruń. Po nawiązaniu łączności przejdź na kanał roboczy.
-              Moc: 4 W AM/FM, 12 W SSB.
+              W Polsce na AM używaj trybu PL („zera”). K28 = wywoławczy Bydgoszcz/Toruń [zwyczaj].
+              Moc: 4 W AM/FM, 12 W SSB PEP.
             </p>
           </Panel>
 
           {/* Mesh */}
-          <Panel title="Sieci mesh · EU_868" accent="text-mesh-green">
+          <Panel title="Sieci mesh · EU_868 (max 500 mW ERP)" accent="text-mesh-green">
             <ul className="space-y-1 font-mono text-[10.5px] leading-tight">
-              <FreqLine label="Meshtastic" value="869.525 MHz" tone="text-mesh-green" />
-              <FreqLine label="Preset" value="LONG_FAST · hop 3" tone="text-field-text" />
-              <FreqLine label="MeshCore" value="869.618 MHz" tone="text-rf-cyan" />
-              <FreqLine label="Path hash" value="2 bajty (Mode 1)" tone="text-field-text" />
+              <FreqLine label="Meshtastic" value="869.525 MHz · LONG_FAST" tone="text-mesh-green" />
+              <FreqLine label="MeshCore" value="869.618 · BW 62.5 · SF8" tone="text-rf-cyan" />
+              <FreqLine label="Path hash (CLI)" value="set path.hash.mode 1 (2B)" tone="text-field-text" />
             </ul>
             <p className="mt-1.5 text-[9.5px] leading-snug text-field-muted">
-              Duty cycle 10%/h w paśmie 869.4–869.65 MHz. Preset i kanał uzgadniaj z lokalną siecią —
-              wszystkie węzły muszą używać tych samych ustawień.
+              Duty cycle ≤ 10% (okno 1 h) w 869.4–869.65 MHz. Z zewnętrzną anteną obniż moc TX (500 mW ERP = 29,14 dBm EIRP). LONG_FAST i MEDIUM_FAST się nie słyszą.
             </p>
           </Panel>
 

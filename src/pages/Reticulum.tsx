@@ -44,10 +44,11 @@ export default function ReticulumPage() {
         </Section>
 
         <Section id="law" title="Parametry LoRa (PL/EU) i zgodność">
-          <ul className="list-disc pl-5">
-            <li>Pasmo EU868 ma podpasma o różnych limitach: 868,0–868,6 MHz — duty cycle 1%; 869,4–869,65 MHz — 10% i do 500 mW ERP.</li>
-            <li>Wszystkie węzły jednej sieci muszą mieć identyczne parametry (częstotliwość, BW, SF, CR). Dobierz je do wybranego podpasma i zasięgu; aktualne przykłady: dokumentacja Reticulum/RNode.</li>
-            <li>Moc i duty cycle: zgodnie z regulacjami UE/UKE dla wybranego podpasma.</li>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Pasmo EU868 ma podpasma o różnych limitach: 868,0–868,6 MHz — duty cycle 1%; 869,4–869,65 MHz — <strong>≤ 10% w oknie 1 h</strong> i do <strong>500 mW ERP (29,14 dBm EIRP)</strong>.</li>
+            <li>Reticulum nie ma jednego globalnego presetu — wszystkie węzły jednej sieci muszą ręcznie uzgodnić identyczne parametry (<code className="font-mono text-xs">frequency</code>, <code className="font-mono text-xs">bandwidth</code>, <code className="font-mono text-xs">spreadingfactor</code>, <code className="font-mono text-xs">codingrate</code>).</li>
+            <li><strong>Ręczny limit czasu nadawania:</strong> w konfiguracji <code className="font-mono text-xs">RNodeInterface</code> ustaw <code className="font-mono text-xs">airtime_limit_long</code> zgodnie z limitem podpasma (np. ≤ 10% dla 869,4–869,65 MHz). Z zewnętrzną anteną obniż moc TX, aby nie przekroczyć 500 mW ERP.</li>
+            <li>Pamiętaj, że wycinek 869,4–869,65 MHz (250 kHz) jest współdzielony m.in. z Meshtastic (869,525 MHz) i MeshCore (869,618 MHz).</li>
           </ul>
         </Section>
 

@@ -105,8 +105,8 @@ export default function TestsPage() {
             <h3 className="text-sm font-semibold text-field-text">Kanały testowe i alarmowe</h3>
             <ul className="mt-2 list-disc pl-5 text-sm text-field-muted space-y-1">
               <li>Testy: kanał 13 AM lub 11 USB (zgodnie z lokalną praktyką).</li>
-              <li>Alarm: kanał 9 (27.065 MHz) — wyłącznie sytuacje awaryjne.</li>
-              <li>Ogólny: kanał 19 (27.185 MHz) — ruch drogowy i wywołania.</li>
+              <li>Alarm: kanał 9 — 27.060 MHz AM (PL „zera”; CEPT: 27.065) — zwyczajowo sytuacje awaryjne.</li>
+              <li>Ogólny: kanał 19 — 27.180 MHz AM (PL „zera”; CEPT: 27.185) — ruch drogowy i wywołania.</li>
             </ul>
           </div>
           <div className="rounded-lg border border-field-border bg-field-card p-4">

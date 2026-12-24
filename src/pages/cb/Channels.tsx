@@ -12,22 +12,25 @@ import React from 'react'
 export default function CbChannels() {
   return (
     <div className="rounded-lg border border-field-border bg-field-card p-5 shadow-sm">
-      <h3 className="text-xl font-bold font-display text-field-text">Kanały i typowe zastosowania w Polsce</h3>
+      <h3 className="text-xl font-bold font-display text-field-text">Kanały i typowe zastosowania w Polsce (raster PL „zera”)</h3>
+      <p className="mt-2 text-xs text-field-muted">
+        W Polsce na AM stosujemy standard <strong className="text-field-text">„zer” (PL)</strong> — końcówka częstotliwości <code className="font-mono">.xx0</code>. W nawiasach podano europejski raster CEPT („piątki”). W radiu multistandardowym wybierz region <strong className="text-field-text">PL</strong>.
+      </p>
       <ul className="mt-4 grid gap-3 text-sm">
         <li className="p-2.5 rounded bg-emergency-red/10 border border-emergency-red/30 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <span className="font-mono font-bold text-emergency-red">Kanał 9 · 27.065 MHz (AM)</span>
-          <span className="text-emergency-red font-medium text-xs sm:text-sm">RATUNKOWY (Emergency) — wyłącznie wzywanie pomocy</span>
+          <span className="font-mono font-bold text-emergency-red">Kanał 9 · 27.060 MHz AM (CEPT: 27.065)</span>
+          <span className="text-emergency-red font-medium text-xs sm:text-sm">[ZWYCZAJ] RATUNKOWY — wyłącznie wzywanie pomocy (nie zastępuje 112)</span>
         </li>
         <li className="p-2.5 rounded bg-signal-amber/10 border border-signal-amber/30 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <span className="font-mono font-bold text-signal-amber">Kanał 19 · 27.185 MHz (AM)</span>
-          <span className="text-field-text text-xs sm:text-sm">DROGOWY — informacje o trasie, utrudnienia, mobilit</span>
+          <span className="font-mono font-bold text-signal-amber">Kanał 19 · 27.180 MHz AM (CEPT: 27.185)</span>
+          <span className="text-field-text text-xs sm:text-sm">[ZWYCZAJ] DROGOWY — informacje o trasie, utrudnienia, mobilki</span>
         </li>
         <li className="p-2.5 rounded bg-field-recessed border border-field-border flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <span className="font-mono font-bold text-signal-amber">Kanał 28 · 27.285 MHz (AM/FM)</span>
-          <span className="text-field-muted text-xs sm:text-sm">WYWOŁAWCZY REGIONALNY — Bydgoszcz, Toruń i stacje bazowe</span>
+          <span className="font-mono font-bold text-signal-amber">Kanał 28 · 27.280 MHz AM/FM (CEPT: 27.285)</span>
+          <span className="text-field-muted text-xs sm:text-sm">[ZWYCZAJ] WYWOŁAWCZY REGIONALNY — Bydgoszcz, Toruń i stacje bazowe</span>
         </li>
         <li className="p-2.5 rounded bg-field-recessed border border-field-border flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <span className="font-mono font-bold text-field-text">Kanał 20 · 27.205 MHz</span>
+          <span className="font-mono font-bold text-field-text">Kanał 20 · 27.200 MHz (CEPT: 27.205)</span>
           <span className="text-field-muted text-xs sm:text-sm">Rozmowy lokalne, testy sprzętu i anten</span>
         </li>
         <li className="p-2.5 rounded bg-field-recessed border border-field-border flex flex-col sm:flex-row sm:items-center justify-between gap-1">
