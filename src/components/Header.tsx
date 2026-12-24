@@ -22,19 +22,14 @@ export default function Header() {
     setOpen((o) => !o)
   }
 
-  /** Primary navigation items shown in the top bar */
+  /** Primary navigation items shown in the top bar (simplified from 11 to 6) */
   const navItems: Array<{ to: string; label: string }> = [
     { to: '/', label: 'Start' },
-    { to: '/meshtastic', label: 'Meshtastic' },
-    { to: '/meshcore', label: 'MeshCore' },
-    { to: '/reticulum', label: 'Reticulum' },
-    { to: '/pmr446', label: 'PMR446' },
-    { to: '/cb', label: 'CB Radio' },
-    { to: '/plan', label: 'Plan Awaryjny' },
-    { to: '/systems', label: 'Systemy' },
-    { to: '/resources', label: 'Zasoby' },
-    { to: '/tests', label: 'Testy' },
+    { to: '/poradniki', label: 'Poradniki' },
+    { to: '/region', label: 'Region BiT' },
+    { to: '/plan', label: 'Plan i Testy' },
     { to: '/sciagawka', label: 'Ściągawka' },
+    { to: '/resources', label: 'Zasoby' },
   ]
 
   const linkBase =
@@ -57,7 +52,7 @@ export default function Header() {
           </NavLink>
 
           {/* Desktop nav */}
-          <nav aria-label="Główne" className="hidden xl:flex items-center gap-1">
+          <nav aria-label="Główne" className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -84,7 +79,7 @@ export default function Header() {
               aria-controls="mobile-menu"
               aria-expanded={open}
               onClick={toggle}
-              className="xl:hidden inline-flex items-center justify-center rounded-md p-2 text-field-text border border-field-border bg-field-card hover:bg-field-recessed focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber"
+              className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-field-text border border-field-border bg-field-card hover:bg-field-recessed focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber"
             >
               {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
               <span className="sr-only">Otwórz/zamknij menu</span>
@@ -97,7 +92,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="xl:hidden border-t border-field-border bg-field-card shadow-lg"
+        className="md:hidden border-t border-field-border bg-field-card shadow-lg"
       >
         <nav aria-label="Główne - mobilne" className="px-4 py-3 grid gap-1 sm:grid-cols-2">
           {navItems.map((item) => (

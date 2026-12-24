@@ -6,20 +6,18 @@
 
 import React from 'react'
 import { NavLink } from 'react-router'
-import { 
-  Radio, 
-  Wifi, 
-  ShieldAlert, 
-  Network, 
-  Calendar, 
-  BookOpen, 
+import {
+  Radio,
+  Wifi,
+  ShieldAlert,
+  Network,
   ArrowRight,
-  Activity,
   Layers,
-  Cpu,
-  Printer
+  Printer,
+  CheckCircle2,
 } from 'lucide-react'
 import SmartImage from '../components/SmartImage'
+import { CB_KEY_CHANNELS, MESH_PRESETS, PMR_CHANNELS } from '../data/bit-config'
 
 export default function HomePage() {
   return (
@@ -70,13 +68,13 @@ export default function HomePage() {
 
             {/* Tactical Status Pill */}
             <div className="mt-6 inline-flex flex-wrap items-center gap-y-1 gap-x-3 text-xs font-mono text-field-faint border-t border-field-border/60 pt-4">
-              <span>EU_868: 869.525 MHz</span>
+              <span>{MESH_PRESETS.meshtastic.region}: {MESH_PRESETS.meshtastic.freqMhz}</span>
               <span className="text-field-border">|</span>
-              <span>Preset: LONG_FAST (domyślny BiT)</span>
+              <span>Preset: {MESH_PRESETS.meshtastic.preset} (domyślny BiT)</span>
               <span className="text-field-border">|</span>
-              <span>Hop Limit: 3</span>
+              <span>Hop Limit: {MESH_PRESETS.meshtastic.hopLimit}</span>
               <span className="text-field-border">|</span>
-              <span>Duty Cycle: ≤ 10% (okno 1 h)</span>
+              <span>Duty Cycle: {MESH_PRESETS.dutyCycle}</span>
             </div>
           </div>
 
@@ -133,11 +131,11 @@ export default function HomePage() {
               <ul className="mt-4 space-y-2.5 text-xs font-mono">
                 <li className="flex items-center justify-between p-2 rounded bg-field-recessed border border-field-border/60">
                   <span className="font-semibold text-field-text">Meshtastic</span>
-                  <span className="text-signal-amber">869.525 MHz · LongFast</span>
+                  <span className="text-signal-amber">{MESH_PRESETS.meshtastic.freqMhz} · {MESH_PRESETS.meshtastic.preset}</span>
                 </li>
                 <li className="flex items-center justify-between p-2 rounded bg-field-recessed border border-field-border/60">
                   <span className="font-semibold text-field-text">MeshCore</span>
-                  <span className="text-rf-cyan text-right">869.618 MHz · BW 62.5 · SF8 · 2B</span>
+                  <span className="text-rf-cyan text-right">{MESH_PRESETS.meshcore.summary}</span>
                 </li>
                 <li className="flex items-center justify-between p-2 rounded bg-field-recessed border border-field-border/60">
                   <span className="font-semibold text-field-text">Reticulum</span>
@@ -177,19 +175,19 @@ export default function HomePage() {
               <ul className="mt-4 space-y-2.5 text-xs font-mono">
                 <li className="flex items-center justify-between gap-2 p-2 rounded bg-emergency-red/10 border border-emergency-red/30">
                   <span className="font-semibold text-emergency-red">PMR K-1 (SOS · zwyczaj)</span>
-                  <span className="text-emergency-red font-bold shrink-0">446.00625 MHz</span>
+                  <span className="text-emergency-red font-bold shrink-0">{PMR_CHANNELS[0].mhz} MHz</span>
                 </li>
                 <li className="flex items-center justify-between gap-2 p-2 rounded bg-field-recessed border border-field-border/60">
                   <span className="font-semibold text-field-text">PMR K-2 (Testy · zwyczaj)</span>
-                  <span className="text-signal-amber shrink-0">446.01875 MHz</span>
+                  <span className="text-signal-amber shrink-0">{PMR_CHANNELS[1].mhz} MHz</span>
                 </li>
                 <li className="flex items-center justify-between gap-2 p-2 rounded bg-field-recessed border border-field-border/60">
                   <span className="font-semibold text-field-text">CB K-19 / K-28 (PL „zera”)</span>
-                  <span className="text-field-text shrink-0">27.180 / 27.280 AM</span>
+                  <span className="text-field-text shrink-0">{CB_KEY_CHANNELS[1].plMhz} / {CB_KEY_CHANNELS[2].plMhz} AM</span>
                 </li>
               </ul>
               <p className="mt-2.5 text-[11px] text-field-faint leading-snug">
-                [ZWYCZAJ] PMR K-1 nie ma gwarantowanego nasłuchu służb — w zagrożeniu życia dzwoń na 112. CB w Polsce: raster „zera” (CEPT: 27.185 / 27.285 MHz).
+                [ZWYCZAJ] PMR K-1 nie ma gwarantowanego nasłuchu służb — w zagrożeniu życia dzwoń na 112. CB w Polsce: raster „zera” (CEPT: {CB_KEY_CHANNELS[1].ceptMhz} / {CB_KEY_CHANNELS[2].ceptMhz} MHz).
               </p>
             </div>
 
@@ -246,6 +244,101 @@ export default function HomePage() {
                 Kalendarz testów &rarr;
               </NavLink>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2B. ZACZYNAM OD ZERA — PORÓWNANIE DLA POCZĄTKUJĄCYCH */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-12">
+        <div className="rounded-xl border border-field-border bg-field-card p-5 sm:p-6 shadow-sm">
+          <div className="mb-4">
+            <span className="inline-block rounded bg-mesh-green/15 text-mesh-green text-[11px] font-mono font-semibold px-2 py-0.5 mb-2">
+              DLA POCZĄTKUJĄCYCH
+            </span>
+            <h2 className="text-xl sm:text-2xl font-bold font-display text-field-text">
+              Zaczynam od zera — co wybrać w 2 minuty?
+            </h2>
+            <p className="mt-1 text-sm text-field-muted max-w-3xl">
+              Nie potrzebujesz licencji ani wiedzy elektronicznej. Wszystkie pięć systemów poniżej jest legalnych w Polsce bez pozwolenia radiowego, o ile trzymasz się przepisów dotyczących sprzętu i mocy.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-lg border border-field-border">
+            <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[680px]">
+              <thead className="bg-field-recessed text-field-text border-b border-field-border font-mono text-[11px] uppercase">
+                <tr>
+                  <th className="py-2.5 px-3 font-semibold">System</th>
+                  <th className="py-2.5 px-3 font-semibold">Jak działa</th>
+                  <th className="py-2.5 px-3 font-semibold">Budżet startowy*</th>
+                  <th className="py-2.5 px-3 font-semibold">Realny zasięg</th>
+                  <th className="py-2.5 px-3 font-semibold">Kiedy wybrać?</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-field-border/60 text-field-muted">
+                <tr>
+                  <td className="py-2.5 px-3 font-semibold text-field-text whitespace-nowrap">PMR446</td>
+                  <td className="py-2.5 px-3">Rozmowa „naciśnij i mów” (walkie-talkie)</td>
+                  <td className="py-2.5 px-3 font-mono whitespace-nowrap">~150–400 zł / para</td>
+                  <td className="py-2.5 px-3">Setki m w mieście; kilka km w otwartym terenie</td>
+                  <td className="py-2.5 px-3">Rodzina na osiedlu, sąsiedzi, wyjazdy</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-3 font-semibold text-field-text whitespace-nowrap">CB Radio (27 MHz)</td>
+                  <td className="py-2.5 px-3">Głos z auta lub domu (raster PL „zera”)</td>
+                  <td className="py-2.5 px-3 font-mono whitespace-nowrap">~350–600 zł (nowe)</td>
+                  <td className="py-2.5 px-3">Lepszy w lesie i zabudowie; zależy od anteny i SWR</td>
+                  <td className="py-2.5 px-3">Auto, trasy DK10 / DK80, gminy ościenne</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-3 font-semibold text-mesh-green whitespace-nowrap">Meshtastic</td>
+                  <td className="py-2.5 px-3">Krótkie wiadomości tekstowe i GPS (LoRa)</td>
+                  <td className="py-2.5 px-3 font-mono whitespace-nowrap">~120–360 zł / węzeł</td>
+                  <td className="py-2.5 px-3">Kilka–kilkanaście km przy widoczności optycznej</td>
+                  <td className="py-2.5 px-3">Oszczędna łączność tekstowa dla grupy</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-3 font-semibold text-rf-cyan whitespace-nowrap">MeshCore</td>
+                  <td className="py-2.5 px-3">Wiadomości przez sieć stałych repeaterów</td>
+                  <td className="py-2.5 px-3 font-mono whitespace-nowrap">~120–360 zł / węzeł</td>
+                  <td className="py-2.5 px-3">Duży przy dobrych repeaterach i ekspozycji</td>
+                  <td className="py-2.5 px-3">Stabilny routing wieloskokowy w regionie</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-3 font-semibold text-field-text whitespace-nowrap">Reticulum</td>
+                  <td className="py-2.5 px-3">Szyfrowana sieć pakietowa (RNode)</td>
+                  <td className="py-2.5 px-3 font-mono whitespace-nowrap">~85–350 zł / płytka</td>
+                  <td className="py-2.5 px-3">Zależy od własnych parametrów LoRa</td>
+                  <td className="py-2.5 px-3">Zaawansowani / własne łącza punkt-punkt</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-[11px] text-field-faint">
+            * Ceny orientacyjne na podstawie typowych ofert rynkowych — nie stanowią oferty handlowej. Do Meshtastic/MeshCore potrzebujesz jeszcze smartfona z Bluetooth.
+          </p>
+
+          <div className="mt-5 pt-4 border-t border-field-border/60">
+            <h3 className="text-sm font-bold font-display text-field-text mb-2.5">
+              Checklista przed pierwszym wyjściem w teren
+            </h3>
+            <ul className="grid gap-2 sm:grid-cols-2 text-xs text-field-muted">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 size={14} className="text-mesh-green shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Najpierw przykręć antenę (LoRa / CB) — nadawanie bez anteny może uszkodzić radio.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 size={14} className="text-mesh-green shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Ustaw właściwy standard: CB <strong>PL („zera”)</strong>, Meshtastic <strong>EU_868</strong>, MeshCore <strong>EU/UK Narrow</strong>.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 size={14} className="text-mesh-green shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Na kanale alarmowym PMR446 wyłącz CTCSS/DCS — inaczej nie usłyszysz wołania bez tonu.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 size={14} className="text-mesh-green shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Nie publikuj dokładnej lokalizacji domu na otwartych mapach; przetestuj zasięg i wydrukuj Ściągawkę A4.</span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>

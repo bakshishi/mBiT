@@ -109,22 +109,12 @@ export default function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <NavLink className="text-field-muted hover:text-signal-amber transition-colors" to="/privacy">
-                Polityka Prywatności (RODO)
-              </NavLink>
-            </li>
-            <li>
-              <NavLink className="text-field-muted hover:text-signal-amber transition-colors" to="/cookies">
-                Cookies i localStorage (brak cookies)
+                Prywatność, RODO i localStorage
               </NavLink>
             </li>
             <li>
               <NavLink className="text-field-muted hover:text-signal-amber transition-colors" to="/accessibility">
-                Deklaracja Dostępności (WCAG 2.1 AA)
-              </NavLink>
-            </li>
-            <li>
-              <NavLink className="text-field-muted hover:text-signal-amber transition-colors" to="/eaa">
-                European Accessibility Act (EAA)
+                Dostępność i informacje (EAA)
               </NavLink>
             </li>
             <li className="text-field-muted text-xs pt-1">

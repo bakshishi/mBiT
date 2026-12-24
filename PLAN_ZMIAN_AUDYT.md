@@ -3,6 +3,7 @@
 Dokument roboczy pozwalający płynnie kontynuować wdrożenie zmian z audytu Gemini Neon po przerwaniu sesji lub przez innego agenta.
 
 ## Ustalenia właściciela projektu (obowiązujące)
+0. **Git**: domyślna praktyka — po zakończeniu i zweryfikowaniu każdego kroku (`typecheck` + `build`) od razu wykonujemy commit i `git push origin main`.
 1. **Baner cookies**: usunąć, ponieważ serwis **nie używa plików cookies**, analityki ani zewnętrznych skryptów/fontów — jedyny wpis w `localStorage` po usunięciu banera to `mbit_theme` (wybór jasny/ciemny na żądanie użytkownika). W Polsce podlega to wyłączeniu zgody (art. 399 ust. 3 PKE, Dz.U. 2024 poz. 1221). Zaktualizować teksty w `Privacy.tsx` i `Cookies.tsx`.
 2. **Meshtastic dla Bydgoszczy/Torunia**: zostawić **`LONG_FAST`** jako preset domyślny (z wyraźną uwagą o `MEDIUM_FAST`, niekompatybilności obu presetów oraz tym, że widzenie węzłów na liście nie gwarantuje dwukierunkowej łączności).
 3. **Z-067**: nie kopiować ślepo numerów świeżych aktów prawnych ani statusów przemienników bez weryfikacji. Elementy wymagające sprawdzenia lokalnego lub prawnego oznaczać jako `DO POTWIERDZENIA`.
@@ -36,11 +37,13 @@ Dokument roboczy pozwalający płynnie kontynuować wdrożenie zmian z audytu Ge
 
 ---
 
-## Krok 2 — Wspólne dane, uproszczenie menu i ścieżka dla początkujących (kolejna sesja)
-- [ ] Wydzielić jedno źródło prawdy: `src/data/bit-config.ts` (częstotliwości CB PL/CEPT, PMR446, presety Meshtastic/MeshCore, terminy testów, daty weryfikacji).
-- [ ] Przepisać `Home.tsx`, `CheatSheet.tsx`, `Tests.tsx`, `cb/Channels.tsx`, `pmr/Channels.tsx` na import z `src/data/bit-config.ts`.
-- [ ] Uprościć nawigację główną `Header.tsx` z **11 → 6 sekcji** (`Start`, `Systemy i poradniki`, `Region BiT`, `Plan i Testy`, `Ściągawka`, `Zasoby i Mapy`) oraz stopkę z 4 → 2 stron prawnych (zachować przekierowania starych ścieżek haszowych w `App.tsx`).
-- [ ] Dodać na `Home.tsx` sekcję **„Zaczynam od zera — co wybrać w 2 minuty?”** (tabela porównawcza PMR446 / CB / Meshtastic / MeshCore / Reticulum + checklista przed pierwszym użyciem).
+## Krok 2 — Wspólne dane, uproszczenie menu i ścieżka dla początkujących (ukończone 24.12.2026)
+- [x] Wydzielono jedno źródło prawdy: `src/data/bit-config.ts` (częstotliwości CB PL/CEPT, PMR446, presety Meshtastic/MeshCore, terminy testów, daty weryfikacji).
+- [x] Podpięto `Home.tsx`, `CheatSheet.tsx`, `Tests.tsx`, `cb/Channels.tsx` do `src/data/bit-config.ts`.
+- [x] Uproszczono nawigację główną `Header.tsx` z **11 → 6 sekcji** (`Start`, `Poradniki`, `Region BiT`, `Plan i Testy`, `Ściągawka`, `Zasoby`) oraz stopkę z 4 → 2 linków prawnych (stare ścieżki haszowe w `App.tsx` nadal działają).
+- [x] Dodano hub `src/pages/Guides.tsx` (`/poradniki`) oraz szkielet `src/pages/Region.tsx` (`/region` pod Krok 3).
+- [x] Dodano na `Home.tsx` sekcję **„Zaczynam od zera — co wybrać w 2 minuty?”** (tabela porównawcza PMR446 / CB / Meshtastic / MeshCore / Reticulum + checklista przed pierwszym wyjściem w teren).
+- [ ] (Opcjonalnie w Kroku 3) Przepisać statyczną tabelę w `src/pages/pmr/Channels.tsx` na mapowanie z `PMR_CHANNELS` oraz dodać sub-nawigację między `Plan` i `Tests`.
 
 ---
 

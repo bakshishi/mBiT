@@ -21,6 +21,8 @@ import EAAPage from './pages/EAA'
 import ResourcesPage from './pages/Resources'
 import TestsPage from './pages/Tests'
 import CheatSheetPage from './pages/CheatSheet'
+import GuidesPage from './pages/Guides'
+import RegionPage from './pages/Region'
 import NotFoundPage from './pages/NotFound'
 
 /**
@@ -42,6 +44,8 @@ export default function App() {
           <Route path="plan" element={<PlanPage />} />
           <Route path="resources" element={<ResourcesPage />} />
           <Route path="tests" element={<TestsPage />} />
+          <Route path="poradniki" element={<GuidesPage />} />
+          <Route path="region" element={<RegionPage />} />
           <Route path="sciagawka" element={<CheatSheetPage />} />
           <Route path="privacy" element={<PrivacyPage />} />
           <Route path="cookies" element={<CookiesPage />} />

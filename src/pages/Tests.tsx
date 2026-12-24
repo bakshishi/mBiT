@@ -8,6 +8,7 @@ import React from 'react'
 import { NavLink } from 'react-router'
 import { FileText, Printer } from 'lucide-react'
 import ScrollToTopButton from '../components/ScrollToTopButton'
+import { CB_KEY_CHANNELS, TEST_SCHEDULE } from '../data/bit-config'
 
 /**
  * TestsPage
@@ -51,8 +52,9 @@ export default function TestsPage() {
           <div className="rounded-lg border border-field-border bg-field-card p-4">
             <h3 className="text-sm font-semibold text-field-text">Harmonogram</h3>
             <ul className="mt-2 list-disc pl-5 text-sm text-field-muted space-y-1">
-              <li>13. dzień każdego miesiąca — start: 20:00</li>
-              <li>Ostatnia sobota miesiąca — start: 20:00</li>
+              {TEST_SCHEDULE.dates.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
             </ul>
             <p className="mt-2 text-sm text-field-muted">
               Cel: szybka weryfikacja sprzętu, zasięgu i procedur. Krótkie wywołanie, raporty słyszalności, ewentualne przeniesienie rozmowy poza kanał wywoławczy.
@@ -105,8 +107,8 @@ export default function TestsPage() {
             <h3 className="text-sm font-semibold text-field-text">Kanały testowe i alarmowe</h3>
             <ul className="mt-2 list-disc pl-5 text-sm text-field-muted space-y-1">
               <li>Testy: kanał 13 AM lub 11 USB (zgodnie z lokalną praktyką).</li>
-              <li>Alarm: kanał 9 — 27.060 MHz AM (PL „zera”; CEPT: 27.065) — zwyczajowo sytuacje awaryjne.</li>
-              <li>Ogólny: kanał 19 — 27.180 MHz AM (PL „zera”; CEPT: 27.185) — ruch drogowy i wywołania.</li>
+              <li>Alarm: {CB_KEY_CHANNELS[0].channel} — {CB_KEY_CHANNELS[0].plMhz} MHz AM (PL „zera”; CEPT: {CB_KEY_CHANNELS[0].ceptMhz}) — zwyczajowo sytuacje awaryjne.</li>
+              <li>Ogólny: {CB_KEY_CHANNELS[1].channel} — {CB_KEY_CHANNELS[1].plMhz} MHz AM (PL „zera”; CEPT: {CB_KEY_CHANNELS[1].ceptMhz}) — ruch drogowy i wywołania.</li>
             </ul>
           </div>
           <div className="rounded-lg border border-field-border bg-field-card p-4">

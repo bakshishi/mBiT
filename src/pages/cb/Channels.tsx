@@ -4,10 +4,11 @@
  */
 
 import React from 'react'
+import { CB_KEY_CHANNELS } from '../../data/bit-config'
 
 /**
  * CbChannels
- * Lists key CB channels and their common uses.
+ * Lists key CB channels from shared bit-config.ts.
  */
 export default function CbChannels() {
   return (
@@ -17,22 +18,34 @@ export default function CbChannels() {
         W Polsce na AM stosujemy standard <strong className="text-field-text">„zer” (PL)</strong> — końcówka częstotliwości <code className="font-mono">.xx0</code>. W nawiasach podano europejski raster CEPT („piątki”). W radiu multistandardowym wybierz region <strong className="text-field-text">PL</strong>.
       </p>
       <ul className="mt-4 grid gap-3 text-sm">
-        <li className="p-2.5 rounded bg-emergency-red/10 border border-emergency-red/30 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <span className="font-mono font-bold text-emergency-red">Kanał 9 · 27.060 MHz AM (CEPT: 27.065)</span>
-          <span className="text-emergency-red font-medium text-xs sm:text-sm">[ZWYCZAJ] RATUNKOWY — wyłącznie wzywanie pomocy (nie zastępuje 112)</span>
-        </li>
-        <li className="p-2.5 rounded bg-signal-amber/10 border border-signal-amber/30 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <span className="font-mono font-bold text-signal-amber">Kanał 19 · 27.180 MHz AM (CEPT: 27.185)</span>
-          <span className="text-field-text text-xs sm:text-sm">[ZWYCZAJ] DROGOWY — informacje o trasie, utrudnienia, mobilki</span>
-        </li>
-        <li className="p-2.5 rounded bg-field-recessed border border-field-border flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <span className="font-mono font-bold text-signal-amber">Kanał 28 · 27.280 MHz AM/FM (CEPT: 27.285)</span>
-          <span className="text-field-muted text-xs sm:text-sm">[ZWYCZAJ] WYWOŁAWCZY REGIONALNY — Bydgoszcz, Toruń i stacje bazowe</span>
-        </li>
-        <li className="p-2.5 rounded bg-field-recessed border border-field-border flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <span className="font-mono font-bold text-field-text">Kanał 20 · 27.200 MHz (CEPT: 27.205)</span>
-          <span className="text-field-muted text-xs sm:text-sm">Rozmowy lokalne, testy sprzętu i anten</span>
-        </li>
+        {CB_KEY_CHANNELS.map((ch) => {
+          const boxClass =
+            ch.tone === 'sos'
+              ? 'bg-emergency-red/10 border-emergency-red/30'
+              : ch.tone === 'amber'
+                ? 'bg-signal-amber/10 border-signal-amber/30'
+                : 'bg-field-recessed border-field-border'
+          const titleClass =
+            ch.tone === 'sos'
+              ? 'text-emergency-red'
+              : ch.tone === 'amber'
+                ? 'text-signal-amber'
+                : 'text-field-text'
+          return (
+            <li
+              key={ch.channel}
+              className={`p-2.5 rounded border flex flex-col sm:flex-row sm:items-center justify-between gap-1 ${boxClass}`}
+            >
+              <span className={`font-mono font-bold ${titleClass}`}>
+                {ch.channel} · {ch.plMhz} MHz {ch.mode}
+                {ch.ceptMhz ? ` (CEPT: ${ch.ceptMhz})` : ''}
+              </span>
+              <span className={`${ch.tone === 'sos' ? 'text-emergency-red font-medium' : 'text-field-muted'} text-xs sm:text-sm`}>
+                {ch.description}
+              </span>
+            </li>
+          )
+        })}
         <li className="p-2.5 rounded bg-field-recessed border border-field-border flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span className="font-mono font-bold text-field-text">Kanały 12 i 30 (FM)</span>
           <span className="text-field-muted text-xs sm:text-sm">Praca w modulacji FM (czystszy dźwięk bez szumów AM)</span>

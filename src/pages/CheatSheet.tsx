@@ -8,36 +8,17 @@
 import React from 'react'
 import { NavLink } from 'react-router'
 import { ArrowLeft, Printer } from 'lucide-react'
-
-/** Single PMR446 channel definition used by the compact table */
-interface PmrChannel {
-  n: number
-  mhz: string
-  tone?: 'sos' | 'test' | 'call' | 'backup' | 'mount'
-}
-
-/** All 16 PMR446 channels (12.5 kHz raster, 446.0-446.2 MHz) */
-const pmrChannels: PmrChannel[] = [
-  { n: 1, mhz: '446.00625', tone: 'sos' },
-  { n: 2, mhz: '446.01875', tone: 'test' },
-  { n: 3, mhz: '446.03125', tone: 'mount' },
-  { n: 4, mhz: '446.04375' },
-  { n: 5, mhz: '446.05625' },
-  { n: 6, mhz: '446.06875' },
-  { n: 7, mhz: '446.08125' },
-  { n: 8, mhz: '446.09375', tone: 'call' },
-  { n: 9, mhz: '446.10625' },
-  { n: 10, mhz: '446.11875' },
-  { n: 11, mhz: '446.13125' },
-  { n: 12, mhz: '446.14375', tone: 'backup' },
-  { n: 13, mhz: '446.15625' },
-  { n: 14, mhz: '446.16875' },
-  { n: 15, mhz: '446.18125' },
-  { n: 16, mhz: '446.19375' },
-]
+import {
+  BIT_CONFIG_META,
+  CB_KEY_CHANNELS,
+  MESH_PRESETS,
+  PMR_CHANNELS,
+  TEST_SCHEDULE,
+  type PmrChannelDef,
+} from '../data/bit-config'
 
 /** Tone → text class mapping for PMR channel highlighting */
-const pmrToneClass: Record<NonNullable<PmrChannel['tone']>, string> = {
+const pmrToneClass: Record<NonNullable<PmrChannelDef['tone']>, string> = {
   sos: 'text-emergency-red',
   test: 'text-signal-amber',
   call: 'text-rf-cyan',
@@ -103,7 +84,7 @@ const alphabet: Array<[string, string]> = [
  * Renders the field card and a print action. The card prints on one A4 page.
  */
 export default function CheatSheetPage() {
-  const pmrRows = Array.from({ length: 8 }, (_, i) => [pmrChannels[i], pmrChannels[i + 8]] as const)
+  const pmrRows = Array.from({ length: 8 }, (_, i) => [PMR_CHANNELS[i], PMR_CHANNELS[i + 8]] as const)
 
   // Use a descriptive document title so "Save as PDF" suggests a useful filename.
   React.useEffect(() => {
@@ -174,7 +155,7 @@ export default function CheatSheetPage() {
             </h2>
           </div>
           <p className="text-[10px] font-mono text-field-muted">
-            A4 · v1.0 · stan: 24.11.2026
+            A4 · {BIT_CONFIG_META.version} · stan: {BIT_CONFIG_META.updatedAt}
           </p>
         </div>
 
@@ -233,10 +214,14 @@ export default function CheatSheetPage() {
           {/* CB */}
           <Panel title="CB Radio · 27 MHz (raster PL „zera”)" accent="text-signal-amber">
             <ul className="space-y-1 font-mono text-[10.5px] leading-tight">
-              <FreqLine label="K9 · ratunkowy" value="27.060 AM (CEPT .065)" tone="text-emergency-red" />
-              <FreqLine label="K19 · drogowy" value="27.180 AM (CEPT .185)" tone="text-signal-amber" />
-              <FreqLine label="K28 · regionalny" value="27.280 AM (CEPT .285)" tone="text-signal-amber" />
-              <FreqLine label="K20 · lokalny" value="27.200 (CEPT .205)" tone="text-field-text" />
+              {CB_KEY_CHANNELS.map((ch) => (
+                <FreqLine
+                  key={ch.channel}
+                  label={`${ch.channel} · ${ch.label.toLowerCase()}`}
+                  value={`${ch.plMhz} ${ch.mode === 'AM/FM' ? 'AM' : ch.mode}${ch.ceptMhz ? ` (CEPT .${ch.ceptMhz.split('.')[1]})` : ''}`}
+                  tone={ch.tone === 'sos' ? 'text-emergency-red' : ch.tone === 'amber' ? 'text-signal-amber' : 'text-field-text'}
+                />
+              ))}
             </ul>
             <p className="mt-1.5 text-[9.5px] leading-snug text-field-muted">
               W Polsce na AM używaj trybu PL („zera”). K28 = wywoławczy Bydgoszcz/Toruń [zwyczaj].
@@ -245,14 +230,14 @@ export default function CheatSheetPage() {
           </Panel>
 
           {/* Mesh */}
-          <Panel title="Sieci mesh · EU_868 (max 500 mW ERP)" accent="text-mesh-green">
+          <Panel title={`Sieci mesh · ${MESH_PRESETS.meshtastic.region} (max 500 mW ERP)`} accent="text-mesh-green">
             <ul className="space-y-1 font-mono text-[10.5px] leading-tight">
-              <FreqLine label="Meshtastic" value="869.525 MHz · LONG_FAST" tone="text-mesh-green" />
-              <FreqLine label="MeshCore" value="869.618 · BW 62.5 · SF8" tone="text-rf-cyan" />
-              <FreqLine label="Path hash (CLI)" value="set path.hash.mode 1 (2B)" tone="text-field-text" />
+              <FreqLine label="Meshtastic" value={`${MESH_PRESETS.meshtastic.freqMhz} · ${MESH_PRESETS.meshtastic.preset}`} tone="text-mesh-green" />
+              <FreqLine label="MeshCore" value={`${MESH_PRESETS.meshcore.freqMhz} · BW 62.5 · SF8`} tone="text-rf-cyan" />
+              <FreqLine label="Path hash (CLI)" value={`${MESH_PRESETS.meshcore.hashModeCli} (2B)`} tone="text-field-text" />
             </ul>
             <p className="mt-1.5 text-[9.5px] leading-snug text-field-muted">
-              Duty cycle ≤ 10% (okno 1 h) w 869.4–869.65 MHz. Z zewnętrzną anteną obniż moc TX (500 mW ERP = 29,14 dBm EIRP). LONG_FAST i MEDIUM_FAST się nie słyszą.
+              Duty cycle {MESH_PRESETS.dutyCycle} w {MESH_PRESETS.subband}. Z zewnętrzną anteną obniż moc TX ({MESH_PRESETS.erpLimit}). {MESH_PRESETS.meshtastic.preset} i {MESH_PRESETS.meshtastic.altPreset} się nie słyszą.
             </p>
           </Panel>
 
@@ -273,11 +258,12 @@ export default function CheatSheetPage() {
           {/* Test schedule */}
           <Panel title="Testy łączności" accent="text-signal-amber">
             <ul className="space-y-1 text-[10.5px] leading-snug text-field-text">
-              <li><span className="font-mono font-semibold">13. dzień miesiąca · 20:00</span></li>
-              <li><span className="font-mono font-semibold">Ostatnia sobota miesiąca · 20:00</span></li>
-              <li>PMR: K2 (446.01875), zapas K12 (446.14375)</li>
-              <li>CB: K13 AM lub K11 USB</li>
-              <li>Krótkofalarstwo: 145.500 / 433.500 MHz FM <span className="text-field-faint">(licencja)</span></li>
+              {TEST_SCHEDULE.dates.map((d) => (
+                <li key={d}><span className="font-mono font-semibold">{d}</span></li>
+              ))}
+              <li>{TEST_SCHEDULE.pmrPrimary}</li>
+              <li>{TEST_SCHEDULE.cbPrimary}</li>
+              <li>{TEST_SCHEDULE.hamPrimary}</li>
             </ul>
           </Panel>
 
@@ -333,7 +319,7 @@ export default function CheatSheetPage() {
 
         <footer className="mt-4 border-t border-field-border pt-2 text-[9px] leading-snug text-field-faint print:mt-2">
           <p>
-            mBiT.pm — karta polowa v1.0 · stan: 24.11.2026 · pełne opisy i źródła: mbit.pm
+            mBiT.pm — karta polowa {BIT_CONFIG_META.version} · stan: {BIT_CONFIG_META.updatedAt} · pełne opisy i źródła: mbit.pm
             (PMR446, CB Radio, Testy, Plan Awaryjny).
           </p>
           <p>
