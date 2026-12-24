@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <polygon points="32,4 56,16 56,48 32,60 8,48 8,16" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="3"/>
-  <polygon points="32,13 49,21 49,43 32,51 15,43 15,21" fill="none" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.6"/>
-  <path d="M22 25c3-1.5 6-1.5 10 0s7 1.5 10 0" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <path d="M19 32c4-2 8-2 13 0s9 2 13 0" stroke="#d97706" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  <circle cx="32" cy="40" r="4" fill="#10b981" stroke="#070a12" stroke-width="1.5"/>
+  <polygon points="32,4 56,16 56,48 32,60 8,48 8,16" fill="#0d1526" stroke="#f59e0b" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="32,13 49,21.5 49,42.5 32,51 15,42.5 15,21.5" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-opacity="0.45" stroke-linejoin="round"/>
+  <path d="M22 26c3.5-2 6.5-2 10 0s6.5 2 10 0" stroke="#f59e0b" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M19 33c4.5-2.2 8.5-2.2 13 0s8.5 2.2 13 0" stroke="#fbbf24" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="32" cy="42" r="4.8" fill="#10b981" stroke="#0d1526" stroke-width="1.5"/>
 </svg>

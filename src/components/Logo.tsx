@@ -20,37 +20,44 @@ export default function Logo(props: { className?: string; title?: string }) {
         aria-hidden="true"
         focusable="false"
       >
-        {/* Tactical Outer Hexagon */}
+        {/* Tactical Outer Hexagon (subtle tinted fill so waves stay razor sharp) */}
         <polygon
           points="32,4 56,16 56,48 32,60 8,48 8,16"
-          fill="currentColor"
-          className="text-signal-amber fill-signal-amber/10 stroke-signal-amber"
-          strokeWidth="2.5"
+          style={{ fill: 'var(--signal-amber)', fillOpacity: 0.14, stroke: 'var(--signal-amber)' }}
+          strokeWidth="3.5"
+          strokeLinejoin="round"
         />
         {/* Inner RF geometric mesh */}
         <polygon
-          points="32,13 49,21 49,43 32,51 15,43 15,21"
+          points="32,13 49,21.5 49,42.5 32,51 15,42.5 15,21.5"
           fill="none"
-          className="stroke-signal-amber/40"
-          strokeWidth="1.5"
+          style={{ stroke: 'var(--signal-amber)', strokeOpacity: 0.45 }}
+          strokeWidth="1.8"
+          strokeLinejoin="round"
         />
         {/* Radio Waves */}
         <path
-          d="M23 25c3-1.5 6-1.5 9 0s6 1.5 9 0"
-          className="stroke-signal-amber"
-          strokeWidth="2"
+          d="M22 26c3.5-2 6.5-2 10 0s6.5 2 10 0"
+          style={{ stroke: 'var(--signal-amber)' }}
+          strokeWidth="3"
           fill="none"
           strokeLinecap="round"
         />
         <path
-          d="M20 31c4-2 8-2 12 0s8 2 12 0"
-          className="stroke-signal-amber/80"
-          strokeWidth="2"
+          d="M19 33c4.5-2.2 8.5-2.2 13 0s8.5 2.2 13 0"
+          style={{ stroke: 'var(--signal-amber)', strokeOpacity: 0.85 }}
+          strokeWidth="2.8"
           fill="none"
           strokeLinecap="round"
         />
         {/* Active Node Core */}
-        <circle cx="32" cy="40" r="3.5" className="fill-mesh-green stroke-field-card" strokeWidth="1" />
+        <circle
+          cx="32"
+          cy="42"
+          r="4.5"
+          style={{ fill: 'var(--mesh-green)', stroke: 'var(--bg-card)' }}
+          strokeWidth="1.5"
+        />
       </svg>
     </span>
   )
