@@ -73,7 +73,7 @@ export default function RegionPage() {
               POŁUDNIOWY BRZEG · DK10
             </span>
             <h3 className="text-lg font-bold font-display text-field-text">Solec Kujawski i Puszcza Bydgoska</h3>
-            <ul className="mt-2.5 space-y-1.5 text-sm text-field-muted list-disc pl-5">
+            <ul className="mt-2 space-y-1.5 text-sm text-field-muted list-disc pl-5">
               <li>Zwarte lasy sosnowe i wydmy na wschód od Solca silnie tłumią fale 446 MHz i 868 MHz na trasie przyziemnej w stronę Torunia.</li>
               <li>Dla łączności LoRa lepszym kierunkiem jest otwarty przeskok <strong className="text-field-text">przez koryto Wisły</strong> (ku Fordonowi lub Złejwsi Wielkiej).</li>
               <li>W łączności mobilnej wzdłuż zalesionych odcinków DK10 niezastąpionym uzupełnieniem jest <strong className="text-field-text">CB Radio (27 MHz PL, K19 / K28)</strong>.</li>
@@ -85,7 +85,7 @@ export default function RegionPage() {
               PÓŁNOCNY BRZEG · DK80
             </span>
             <h3 className="text-lg font-bold font-display text-field-text">Zławieś Wielka i krawędź wysoczyzny</h3>
-            <ul className="mt-2.5 space-y-1.5 text-sm text-field-muted list-disc pl-5">
+            <ul className="mt-2 space-y-1.5 text-sm text-field-muted list-disc pl-5">
               <li>Miejscowość leży nisko w pradolinie, ale na północ od DK80 wznosi się krawędź wysoczyzny — naturalny punkt z dobrą ekspozycją na dolinę.</li>
               <li>Węzeł przekaźnikowy umieszczony wysoko na tym odcinku może jednocześnie obsłużyć Fordon, Solec Kujawski i zachodni Toruń.</li>
               <li>Przy budowie stałych stacji 868 MHz (zwłaszcza w pobliżu nadajników komórkowych) warto rozważyć <strong className="text-field-text">filtr pasmowy SAW 868/869 MHz</strong> i pilnować limitu 500 mW ERP.</li>
@@ -147,13 +147,13 @@ export default function RegionPage() {
           <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[700px]">
             <thead className="bg-field-recessed text-field-text border-b border-field-border font-mono text-[11px] uppercase">
               <tr>
-                <th className="py-2.5 px-3 font-semibold">Znak</th>
-                <th className="py-2.5 px-3 font-semibold">QTH</th>
-                <th className="py-2.5 px-3 font-semibold">Pasmo / tryb</th>
-                <th className="py-2.5 px-3 font-semibold">Wyjście (słuchasz)</th>
-                <th className="py-2.5 px-3 font-semibold">Wejście (nadajesz)</th>
-                <th className="py-2.5 px-3 font-semibold">CTCSS</th>
-                <th className="py-2.5 px-3 font-semibold">Weryfikacja</th>
+                <th className="py-2 px-3 font-semibold">Znak</th>
+                <th className="py-2 px-3 font-semibold">QTH</th>
+                <th className="py-2 px-3 font-semibold">Pasmo / tryb</th>
+                <th className="py-2 px-3 font-semibold">Wyjście (słuchasz)</th>
+                <th className="py-2 px-3 font-semibold">Wejście (nadajesz)</th>
+                <th className="py-2 px-3 font-semibold">CTCSS</th>
+                <th className="py-2 px-3 font-semibold">Weryfikacja</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-field-border/60 font-mono text-xs">
@@ -254,7 +254,7 @@ export default function RegionPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-2.5 text-xs text-field-faint">
+        <p className="mt-2 text-xs text-field-faint">
           Chcesz zgłosić sprawdzony węzeł lub wyniki testu terenowego? Napisz:{' '}
           <a className="text-signal-amber hover:underline font-mono" href="mailto:kontakt@mbit.pm">kontakt@mbit.pm</a>.
         </p>

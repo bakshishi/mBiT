@@ -77,10 +77,10 @@ export default function PMRChannels() {
           <table className="w-full text-left text-sm border-collapse">
             <thead className="bg-field-recessed text-field-text border-b border-field-border font-mono text-xs">
               <tr>
-                <th className="py-2.5 px-3 font-semibold">Kanał</th>
-                <th className="py-2.5 px-3 font-semibold">Częstotliwość</th>
-                <th className="py-2.5 px-3 font-semibold">Krok</th>
-                <th className="py-2.5 px-3 font-semibold">Zwyczajowe przeznaczenie w PL</th>
+                <th className="py-2 px-3 font-semibold">Kanał</th>
+                <th className="py-2 px-3 font-semibold">Częstotliwość</th>
+                <th className="py-2 px-3 font-semibold">Krok</th>
+                <th className="py-2 px-3 font-semibold">Zwyczajowe przeznaczenie w PL</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-field-border/60 text-field-text">

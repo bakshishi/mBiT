@@ -36,7 +36,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={isDark ? 'Przełącz na tryb dzienny' : 'Przełącz na tryb nocny (OLED)'}
       title={isDark ? 'Tryb Nocny aktywny (kliknij aby włączyć Dzienny)' : 'Tryb Dzienny aktywny (kliknij aby włączyć Nocny OLED)'}
-      className="inline-flex items-center gap-1.5 rounded-md border border-field-border bg-field-card px-2.5 py-1.5 text-xs font-mono font-medium text-field-muted hover:text-signal-amber hover:border-signal-amber/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber transition-colors"
+      className="inline-flex items-center gap-1.5 rounded-md border border-field-border bg-field-card px-3 py-1.5 text-xs font-mono font-medium text-field-muted hover:text-signal-amber hover:border-signal-amber/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber transition-colors"
     >
       {isDark ? (
         <>

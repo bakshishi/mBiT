@@ -35,6 +35,9 @@ jobs:
       - name: Build (production)
         run: npm run build
 
+      - name: Sprawdź skalę odstępów (Wariant A)
+        run: npm run check:spacing
+
       - name: Sprawdź zawartość dist
         run: |
           test -f dist/index.html

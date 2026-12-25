@@ -90,27 +90,35 @@ rounded:
   full: "9999px"        # Tylko statusowe wskaźniki LED (diody TX/RX)
 
 spacing:
-  xs: "4px"
-  sm: "8px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
-  "2xl": "48px"
-  "3xl": "64px"
+  # Wariant A (Atlassian-like: 4/8 px z mikro-krokami 2/6 px i średnimi 12/20 px)
+  "0": "0px"       # --space-0    | Tailwind: 0
+  "025": "2px"     # --space-025  | Tailwind: 0.5
+  "050": "4px"     # --space-050  | Tailwind: 1
+  "075": "6px"     # --space-075  | Tailwind: 1.5
+  "100": "8px"     # --space-100  | Tailwind: 2
+  "150": "12px"    # --space-150  | Tailwind: 3
+  "200": "16px"    # --space-200  | Tailwind: 4
+  "250": "20px"    # --space-250  | Tailwind: 5
+  "300": "24px"    # --space-300  | Tailwind: 6
+  "400": "32px"    # --space-400  | Tailwind: 8
+  "500": "40px"    # --space-500  | Tailwind: 10
+  "600": "48px"    # --space-600  | Tailwind: 12
+  "800": "64px"    # --space-800  | Tailwind: 16
+  "1000": "80px"   # --space-1000 | Tailwind: 20
 
 components:
   button-primary:
     backgroundColor: "{colors.signal-amber}"
-    textColor: "oklch(12% 0.02 240)"
+    textColor: "light: #ffffff (5.02:1) / dark: #020617 (9.39:1)"
     typography: "{typography.title}"
     rounded: "{rounded.sm}"
-    padding: "10px 20px"
+    padding: "12px 20px (min-height: 44px)"
   button-secondary:
     backgroundColor: "transparent"
     textColor: "{colors.signal-amber}"
     borderColor: "{colors.hairline-amber}"
     rounded: "{rounded.sm}"
-    padding: "10px 20px"
+    padding: "12px 20px (min-height: 44px)"
   badge-frequency:
     backgroundColor: "{colors.surface-raised}"
     textColor: "{colors.rf-cyan}"
@@ -179,6 +187,18 @@ Wszystkie kolory zdefiniowano w przestrzeni **OKLCH**, co gwarantuje jednolity k
 | **`surface-tactical-slate`**| `oklch(17% 0.02 240)` | Karty danych, kontenery sekcji, tło nagłówków tabeli. |
 | **`hairline-dark`** | `oklch(28% 0.02 240 / 0.8)`| 1px obramowanie techniczne modułów i tabel. |
 
+### Zweryfikowane wartości HEX w `src/shadcn.css` (WCAG 2.1 AA)
+
+| Token CSS | Tryb jasny (`Dzień`) | Tryb ciemny (`OLED`) | Uwaga kontrastu |
+| :--- | :--- | :--- | :--- |
+| `--signal-amber` | `#b45309` | `#f59e0b` | Jasny: 4.58–5.02:1 na tłach; przyciski: `text-white dark:text-slate-950` (5.02:1 / 9.39:1). Etykiety na ciemnych zdjęciach: `text-amber-300` na `bg-slate-950/85`. |
+| `--signal-amber-rich` | `#92400e` | `#d97706` | Stan hover / akcent wzmocniony. |
+| `--mesh-green` | `#047857` | `#10b981` | Jasny: 5.01–5.48:1; ciemny: 7.18:1. |
+| `--rf-cyan` | `#0e7490` | `#22d3ee` | Jasny: 4.89–5.36:1; ciemny: 10.08:1. |
+| `--emergency-red` | `#dc2626` | `#ef4444` | Jasny: 4.83:1; ciemny: 4.84:1. |
+
+Grafika główna Hero jest spójna z `Logo.tsx` i `public/favicon.svg` poprzez adaptacyjny komponent wektorowy `src/components/HeroEmblem.tsx` (brak białego tła w trybie OLED).
+
 ---
 
 ## 4. Typography Hierarchy & Rules
@@ -197,11 +217,35 @@ Typografia opiera się na dwóch uzupełniających się rodzinach:
 
 ---
 
-## 5. Layout & Spatial Density
+## 5. Layout & Spatial Density (Wariant A — skala 4/8 px)
 
-* **Gęstość informacyjna (Data Density):** W łączności kryzysowej puste białe przestrzenie (tzw. „marketing fluff”) utrudniają szybkie odnalezienie ratunku. Stosujemy zwarty rytm pionowy: 8px, 16px, 24px, 32px.
-* **Siatka operacyjna:** Podział na kolumny telemetryczne (np. lewa kolumna: kluczowe parametry i status; prawa: szczegółowa procedura działania).
-* **Maksymalna szerokość kontenera:** `1280px` (7xl), centrowane z bezpiecznym marginesem 16px na smartfonach i 24px na tabletach.
+* **Jedna skala odstępów (`--space-*` w `src/shadcn.css`):** wszystkie marginesy, paddingi i odstępy (`p*`, `m*`, `gap*`, `space-*`) pochodzą ze skali Wariantu A (0–80 px, bez `10 px` / `*-2.5`). Skalę pilnuje skrypt `scripts/check-spacing.mjs` w CI.
+
+| Token CSS | px | rem | Klasa Tailwind | Zastosowanie |
+| :--- | ---: | ---: | :--- | :--- |
+| `--space-0` | 0 | 0 | `0` | reset |
+| `--space-025` | 2 | 0.125 | `0.5` | diody LED, mikro-odstępy |
+| `--space-050` | 4 | 0.25 | `1` | badge, ikona–tekst |
+| `--space-075` | 6 | 0.375 | `1.5` | gęste `gap-1.5`, kompaktowe chipy |
+| `--space-100` | 8 | 0.5 | `2` | komórki tabel, bazowy mały |
+| `--space-150` | 12 | 0.75 | `3` | przyciski, odstępy między elementami |
+| `--space-200` | 16 | 1 | `4` | padding kart, `gap-4` |
+| `--space-250` | 20 | 1.25 | `5` | wcięcia list, luźniejsze karty |
+| `--space-300` | 24 | 1.5 | `6` | wewnątrz sekcji |
+| `--space-400` | 32 | 2 | `8` | między podsekcjami |
+| `--space-500` | 40 | 2.5 | `10` | padding sekcji |
+| `--space-600` | 48 | 3 | `12` | bloki strony |
+| `--space-800` | 64 | 4 | `16` | hero / duży rytm |
+| `--space-1000` | 80 | 5 | `20` | rzadkie, duże przerwy |
+
+* **Zakresy użycia:**
+  * **Małe (0–8 px):** wewnątrz komponentów (badge, komórki tabel, pary ikona–tekst, małe chipy).
+  * **Średnie (12–24 px):** między elementami i kartami, padding kontrolek, odstępy wewnątrz sekcji.
+  * **Duże (32–80 px):** rytm strony, padding sekcji, hero.
+* **Tabele:** gęstość pionowa komórek `8 px` (`py-2`), poziomo `12 px` (`px-3`).
+* **Cele dotykowe:** przyciski i linki akcji zachowują min. `44 px` wysokości (`min-h-11`).
+* **Zakazy i wyjątki:** nie używamy dowolnych wartości odstępów (`p-[...]`, `gap-[...]`) ani klas spoza skali (np. `*-2.5`). Wyjątkiem są linie `1px` (`px`), istniejące szerokości (`min-w-[...]`) oraz jednostki `mm` w `@media print`.
+* **Siatka operacyjna:** podział na kolumny telemetryczne (maksymalna szerokość kontenera `1280px` / `max-w-7xl`, bezpieczny margines `16px` na smartfonach i `24px` na tabletach).
 
 ---
 

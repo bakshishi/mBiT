@@ -102,7 +102,7 @@ export default function PageToc({ items, offset, ariaLabel = 'Spis treści' }: P
                   onActivate(e, item.id)
                 }
               }}
-              className="inline-flex items-center rounded-md px-2.5 py-1 text-xs sm:text-sm font-medium text-field-muted hover:text-signal-amber hover:bg-field-recessed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber transition-colors"
+              className="inline-flex items-center rounded-md px-2 py-1 text-xs sm:text-sm font-medium text-field-muted hover:text-signal-amber hover:bg-field-recessed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber transition-colors"
             >
               {item.label}
             </a>

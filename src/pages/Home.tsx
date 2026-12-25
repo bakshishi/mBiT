@@ -46,21 +46,21 @@ export default function HomePage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <NavLink
                 to="/plan"
-                className="inline-flex items-center gap-2 rounded-md bg-signal-amber px-5 py-2.5 text-white dark:text-slate-950 font-semibold text-sm shadow hover:bg-signal-amber-rich transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber"
+                className="inline-flex items-center gap-2 rounded-md bg-signal-amber px-5 py-3 min-h-11 text-white dark:text-slate-950 font-semibold text-sm shadow hover:bg-signal-amber-rich transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber"
               >
                 <ShieldAlert size={16} aria-hidden="true" />
                 <span>Plan Łączności Awaryjnej</span>
               </NavLink>
               <NavLink
                 to="/meshtastic"
-                className="inline-flex items-center gap-2 rounded-md border border-field-border bg-field-card px-5 py-2.5 text-field-text font-medium text-sm hover:border-signal-amber/50 hover:bg-field-recessed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber"
+                className="inline-flex items-center gap-2 rounded-md border border-field-border bg-field-card px-5 py-3 min-h-11 text-field-text font-medium text-sm hover:border-signal-amber/50 hover:bg-field-recessed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber"
               >
                 <Network size={16} aria-hidden="true" />
                 <span>Meshtastic EU_868</span>
               </NavLink>
               <NavLink
                 to="/sciagawka"
-                className="inline-flex items-center gap-2 rounded-md border border-field-border bg-field-card px-5 py-2.5 text-field-text font-medium text-sm hover:border-signal-amber/50 hover:bg-field-recessed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber"
+                className="inline-flex items-center gap-2 rounded-md border border-field-border bg-field-card px-5 py-3 min-h-11 text-field-text font-medium text-sm hover:border-signal-amber/50 hover:bg-field-recessed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber"
               >
                 <Printer size={16} aria-hidden="true" />
                 <span>Ściągawka A4</span>
@@ -124,7 +124,7 @@ export default function HomePage() {
                 Autonomiczna komunikacja tekstowa i telemetryczna bez infrastruktury operatora.
               </p>
 
-              <ul className="mt-4 space-y-2.5 text-xs font-mono">
+              <ul className="mt-4 space-y-2 text-xs font-mono">
                 <li className="flex items-center justify-between p-2 rounded bg-field-recessed border border-field-border/60">
                   <span className="font-semibold text-field-text">Meshtastic</span>
                   <span className="text-signal-amber">{MESH_PRESETS.meshtastic.freqMhz} · {MESH_PRESETS.meshtastic.preset}</span>
@@ -168,7 +168,7 @@ export default function HomePage() {
                 Bezpośrednia łączność głosowa na podręcznych walkie-talkie i radiach samochodowych/bazowych.
               </p>
 
-              <ul className="mt-4 space-y-2.5 text-xs font-mono">
+              <ul className="mt-4 space-y-2 text-xs font-mono">
                 <li className="flex items-center justify-between gap-2 p-2 rounded bg-emergency-red/10 border border-emergency-red/30">
                   <span className="font-semibold text-emergency-red">PMR K-1 (SOS · zwyczaj)</span>
                   <span className="text-emergency-red font-bold shrink-0">{PMR_CHANNELS[0].mhz} MHz</span>
@@ -182,7 +182,7 @@ export default function HomePage() {
                   <span className="text-field-text shrink-0">{CB_KEY_CHANNELS[1].plMhz} / {CB_KEY_CHANNELS[2].plMhz} AM</span>
                 </li>
               </ul>
-              <p className="mt-2.5 text-[11px] text-field-faint leading-snug">
+              <p className="mt-2 text-[11px] text-field-faint leading-snug">
                 [ZWYCZAJ] PMR K-1 nie ma gwarantowanego nasłuchu służb — w zagrożeniu życia dzwoń na 112. CB w Polsce: raster „zera” (CEPT: {CB_KEY_CHANNELS[1].ceptMhz} / {CB_KEY_CHANNELS[2].ceptMhz} MHz).
               </p>
             </div>
@@ -215,7 +215,7 @@ export default function HomePage() {
                 Procedury wielopoziomowe (Tier 1–3), zasilanie akumulatorowe PV oraz krótkofalarstwo.
               </p>
 
-              <ul className="mt-4 space-y-2.5 text-xs font-mono">
+              <ul className="mt-4 space-y-2 text-xs font-mono">
                 <li className="flex items-center justify-between p-2 rounded bg-field-recessed border border-field-border/60">
                   <span className="font-semibold text-field-text">Tier 1: Lokalny</span>
                   <span className="text-mesh-green">PMR446 / LoRa dom</span>
@@ -263,48 +263,48 @@ export default function HomePage() {
             <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[680px]">
               <thead className="bg-field-recessed text-field-text border-b border-field-border font-mono text-[11px] uppercase">
                 <tr>
-                  <th className="py-2.5 px-3 font-semibold">System</th>
-                  <th className="py-2.5 px-3 font-semibold">Jak działa</th>
-                  <th className="py-2.5 px-3 font-semibold">Budżet startowy*</th>
-                  <th className="py-2.5 px-3 font-semibold">Realny zasięg</th>
-                  <th className="py-2.5 px-3 font-semibold">Kiedy wybrać?</th>
+                  <th className="py-2 px-3 font-semibold">System</th>
+                  <th className="py-2 px-3 font-semibold">Jak działa</th>
+                  <th className="py-2 px-3 font-semibold">Budżet startowy*</th>
+                  <th className="py-2 px-3 font-semibold">Realny zasięg</th>
+                  <th className="py-2 px-3 font-semibold">Kiedy wybrać?</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-field-border/60 text-field-muted">
                 <tr>
-                  <td className="py-2.5 px-3 font-semibold text-field-text whitespace-nowrap">PMR446</td>
-                  <td className="py-2.5 px-3">Rozmowa „naciśnij i mów” (walkie-talkie)</td>
-                  <td className="py-2.5 px-3 font-mono whitespace-nowrap">~150–400 zł / para</td>
-                  <td className="py-2.5 px-3">Setki m w mieście; kilka km w otwartym terenie</td>
-                  <td className="py-2.5 px-3">Rodzina na osiedlu, sąsiedzi, wyjazdy</td>
+                  <td className="py-2 px-3 font-semibold text-field-text whitespace-nowrap">PMR446</td>
+                  <td className="py-2 px-3">Rozmowa „naciśnij i mów” (walkie-talkie)</td>
+                  <td className="py-2 px-3 font-mono whitespace-nowrap">~150–400 zł / para</td>
+                  <td className="py-2 px-3">Setki m w mieście; kilka km w otwartym terenie</td>
+                  <td className="py-2 px-3">Rodzina na osiedlu, sąsiedzi, wyjazdy</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-semibold text-field-text whitespace-nowrap">CB Radio (27 MHz)</td>
-                  <td className="py-2.5 px-3">Głos z auta lub domu (raster PL „zera”)</td>
-                  <td className="py-2.5 px-3 font-mono whitespace-nowrap">~350–600 zł (nowe)</td>
-                  <td className="py-2.5 px-3">Lepszy w lesie i zabudowie; zależy od anteny i SWR</td>
-                  <td className="py-2.5 px-3">Auto, trasy DK10 / DK80, gminy ościenne</td>
+                  <td className="py-2 px-3 font-semibold text-field-text whitespace-nowrap">CB Radio (27 MHz)</td>
+                  <td className="py-2 px-3">Głos z auta lub domu (raster PL „zera”)</td>
+                  <td className="py-2 px-3 font-mono whitespace-nowrap">~350–600 zł (nowe)</td>
+                  <td className="py-2 px-3">Lepszy w lesie i zabudowie; zależy od anteny i SWR</td>
+                  <td className="py-2 px-3">Auto, trasy DK10 / DK80, gminy ościenne</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-semibold text-mesh-green whitespace-nowrap">Meshtastic</td>
-                  <td className="py-2.5 px-3">Krótkie wiadomości tekstowe i GPS (LoRa)</td>
-                  <td className="py-2.5 px-3 font-mono whitespace-nowrap">~120–360 zł / węzeł</td>
-                  <td className="py-2.5 px-3">Kilka–kilkanaście km przy widoczności optycznej</td>
-                  <td className="py-2.5 px-3">Oszczędna łączność tekstowa dla grupy</td>
+                  <td className="py-2 px-3 font-semibold text-mesh-green whitespace-nowrap">Meshtastic</td>
+                  <td className="py-2 px-3">Krótkie wiadomości tekstowe i GPS (LoRa)</td>
+                  <td className="py-2 px-3 font-mono whitespace-nowrap">~120–360 zł / węzeł</td>
+                  <td className="py-2 px-3">Kilka–kilkanaście km przy widoczności optycznej</td>
+                  <td className="py-2 px-3">Oszczędna łączność tekstowa dla grupy</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-semibold text-rf-cyan whitespace-nowrap">MeshCore</td>
-                  <td className="py-2.5 px-3">Wiadomości przez sieć stałych repeaterów</td>
-                  <td className="py-2.5 px-3 font-mono whitespace-nowrap">~120–360 zł / węzeł</td>
-                  <td className="py-2.5 px-3">Duży przy dobrych repeaterach i ekspozycji</td>
-                  <td className="py-2.5 px-3">Stabilny routing wieloskokowy w regionie</td>
+                  <td className="py-2 px-3 font-semibold text-rf-cyan whitespace-nowrap">MeshCore</td>
+                  <td className="py-2 px-3">Wiadomości przez sieć stałych repeaterów</td>
+                  <td className="py-2 px-3 font-mono whitespace-nowrap">~120–360 zł / węzeł</td>
+                  <td className="py-2 px-3">Duży przy dobrych repeaterach i ekspozycji</td>
+                  <td className="py-2 px-3">Stabilny routing wieloskokowy w regionie</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-semibold text-field-text whitespace-nowrap">Reticulum</td>
-                  <td className="py-2.5 px-3">Szyfrowana sieć pakietowa (RNode)</td>
-                  <td className="py-2.5 px-3 font-mono whitespace-nowrap">~85–350 zł / płytka</td>
-                  <td className="py-2.5 px-3">Zależy od własnych parametrów LoRa</td>
-                  <td className="py-2.5 px-3">Zaawansowani / własne łącza punkt-punkt</td>
+                  <td className="py-2 px-3 font-semibold text-field-text whitespace-nowrap">Reticulum</td>
+                  <td className="py-2 px-3">Szyfrowana sieć pakietowa (RNode)</td>
+                  <td className="py-2 px-3 font-mono whitespace-nowrap">~85–350 zł / płytka</td>
+                  <td className="py-2 px-3">Zależy od własnych parametrów LoRa</td>
+                  <td className="py-2 px-3">Zaawansowani / własne łącza punkt-punkt</td>
                 </tr>
               </tbody>
             </table>
@@ -314,7 +314,7 @@ export default function HomePage() {
           </p>
 
           <div className="mt-5 pt-4 border-t border-field-border/60">
-            <h3 className="text-sm font-bold font-display text-field-text mb-2.5">
+            <h3 className="text-sm font-bold font-display text-field-text mb-2">
               Checklista przed pierwszym wyjściem w teren
             </h3>
             <ul className="grid gap-2 sm:grid-cols-2 text-xs text-field-muted">

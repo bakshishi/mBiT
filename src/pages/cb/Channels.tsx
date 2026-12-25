@@ -34,7 +34,7 @@ export default function CbChannels() {
           return (
             <li
               key={ch.channel}
-              className={`p-2.5 rounded border flex flex-col sm:flex-row sm:items-center justify-between gap-1 ${boxClass}`}
+              className={`p-3 rounded border flex flex-col sm:flex-row sm:items-center justify-between gap-1 ${boxClass}`}
             >
               <span className={`font-mono font-bold ${titleClass}`}>
                 {ch.channel} · {ch.plMhz} MHz {ch.mode}
@@ -46,11 +46,11 @@ export default function CbChannels() {
             </li>
           )
         })}
-        <li className="p-2.5 rounded bg-field-recessed border border-field-border flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+        <li className="p-3 rounded bg-field-recessed border border-field-border flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span className="font-mono font-bold text-field-text">Kanały 12 i 30 (FM)</span>
           <span className="text-field-muted text-xs sm:text-sm">Praca w modulacji FM (czystszy dźwięk bez szumów AM)</span>
         </li>
-        <li className="p-2.5 rounded bg-field-recessed border border-field-border flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+        <li className="p-3 rounded bg-field-recessed border border-field-border flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span className="font-mono font-bold text-rf-cyan">Kanały 16, 36–40 (SSB USB)</span>
           <span className="text-field-muted text-xs sm:text-sm">Łączności dalekosiężne DX (wymaga radia z SSB)</span>
         </li>

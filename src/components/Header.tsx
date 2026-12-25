@@ -33,7 +33,7 @@ export default function Header() {
   ]
 
   const linkBase =
-    'px-2 py-1.5 lg:px-2.5 lg:py-2 rounded-md text-xs lg:text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber'
+    'px-2 py-1.5 lg:px-3 lg:py-2 rounded-md text-xs lg:text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-amber'
 
   return (
     <header className="sticky top-0 z-40 bg-field-card/95 backdrop-blur border-b border-field-border print:hidden transition-colors">

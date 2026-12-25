@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "node scripts/build.mjs",
     "build": "node scripts/build.mjs --production",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:spacing": "node scripts/check-spacing.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
